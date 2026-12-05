@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Antares · PV mounting assembly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical assembly sheet for the supplier and our own team
+   IDEA a manufacturer's assembly instruction: numbered steps beside the part being fitted, with drawing dimensions on the close-ups
+   PICTURE the live 3D node, assembling step by step; current parts in blue, LH thread marks in red, dimension lines in blue
+   COLOUR white ground, black ink, steel greys; blue for the current step and dimensions, signal red for LH marks and fixes
+   TYPE Archivo wide 800 for titles + Archivo text
+   LAYOUT laptop: title row with language switch, node tabs, 3D two-thirds with steps beside, parts table below; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1011);--ink:light-dark(#111214,#eef0f2);--mute:light-dark(#5a5f66,#a4aab0);--rule:light-dark(#dcdfe2,#2c2f33);--panel:light-dark(#eef0f2,#17191b);--blue:light-dark(#1f4fff,#86a2ff);--red:light-dark(#d4002a,#ff6079);--ok:light-dark(#0f6b35,#62d391);--warn:light-dark(#8f4700,#ffb454)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{padding-block:26px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;align-items:end;border-bottom:3px solid var(--ink)}
+h1{font-size:clamp(30px,4vw,46px);font-stretch:115%;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0}
+.hr{display:grid;gap:14px;justify-items:end}
+.lang{display:flex;border:1.5px solid var(--ink)}
+.lang button{font:inherit;font-size:14px;font-weight:700;min-width:52px;min-height:36px;border:0;background:var(--bg);color:var(--ink);cursor:pointer;letter-spacing:.02em}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin:0}
+.facts div{display:grid}
+.facts b{font-size:28px;font-stretch:115%;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.facts span{font-size:13px;color:var(--mute)}
+.src{grid-column:1/-1;margin:0;font-size:13px;color:var(--mute);max-width:110ch}
+nav{display:flex;gap:6px;overflow-x:auto;padding-block:12px;scrollbar-width:thin}
+nav button{flex:none;font:inherit;font-size:15px;font-weight:600;border:1px solid var(--rule);background:var(--bg);color:var(--ink);padding:7px 14px;border-radius:2px;white-space:nowrap;cursor:pointer;min-height:44px;text-align:left;line-height:1.2}
+nav button small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+nav button.det{border-style:dashed}
+nav button:hover{border-color:var(--ink)}
+nav button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);border-style:solid}
+nav button[aria-selected=true] small{color:inherit;opacity:.75}
+.work{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:28px;padding-block:4px 32px;align-items:start}
+.stage{display:flex;flex-direction:column;border:1px solid var(--rule)}
+.view{position:relative;height:clamp(440px,68vh,740px);background:var(--panel);overflow:hidden}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;transform:translate(-50%,-140%);font-size:13px;font-weight:700;background:var(--bg);color:var(--ink);border:1px solid var(--ink);padding:0 6px;white-space:nowrap;line-height:1.5}
+.lb.cur{border-color:var(--blue);color:var(--blue)}
+.lb.lh{border-color:var(--red);color:var(--red)}
+.lb.dm{transform:translate(-50%,-50%);border:0;color:var(--blue);background:color-mix(in srgb,var(--panel) 85%,transparent);font-variant-numeric:tabular-nums;padding:0 4px}
+#msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px;text-align:center;padding:16px}
+#msg[hidden],.lb[hidden]{display:none}
+.hud{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 12px;border-top:1px solid var(--rule)}
+.hud .grp{display:flex;gap:6px;align-items:center}
+.hud button{font:inherit;font-size:14px;font-weight:600;min-height:40px;min-width:44px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;padding:0 12px}
+.hud button:hover{background:var(--panel)}
+.hud button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#stepNo{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;font-size:14px;min-width:9ch;text-align:center}
+.hud label{display:flex;gap:6px;align-items:center;font-size:14px;white-space:nowrap;cursor:pointer}
+input[type=range]{accent-color:var(--ink);width:110px}
+input[type=checkbox]{accent-color:var(--ink);width:18px;height:18px;margin:0}
+.side h2{font-size:26px;font-stretch:112%;font-weight:800;line-height:1.1;margin:0;letter-spacing:-.01em}
+.side .ref{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.fn{margin:14px 0 16px;padding:12px 14px;border-left:3px solid var(--ink);background:var(--panel);font-size:15px}
+.fn p{margin:0}
+.fn svg{display:block;width:100%;height:auto;margin-top:12px;color:var(--ink)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--rule);cursor:pointer}
+ol.steps li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--ink);font-weight:800;font-size:15px}
+ol.steps li.cur::before{background:var(--blue);border-color:var(--blue);color:#fff}
+ol.steps li.next{color:var(--mute)}
+ol.steps li.next::before{border-color:var(--rule);color:var(--mute)}
+ol.steps li:hover p{text-decoration:underline;text-decoration-color:var(--rule)}
+ol.steps li p{margin:0;font-size:15px}
+.parts{padding-block:6px 36px;border-top:3px solid var(--ink)}
+.parts h2{font-size:24px;font-stretch:112%;font-weight:800;margin:18px 0 8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:13px;border-bottom:1.5px solid var(--ink);padding:8px 12px 6px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:8px 12px 8px 0;vertical-align:top}
+td.code{font-weight:700;white-space:nowrap}
+td.q,th.q{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.st{font-weight:600}
+.st.ok{color:var(--ok)}
+.st.fix{color:var(--red)}
+.st.pend{color:var(--warn)}
+.legend{font-size:13px;color:var(--mute);margin:12px 0 0;max-width:110ch}
+footer{padding-block:18px 36px;font-size:13px;color:var(--mute);border-top:1px solid var(--rule)}
+footer p{margin:0;max-width:110ch}
+@media(max-width:980px){.work{grid-template-columns:minmax(0,1fr)}.view{height:clamp(340px,58vh,560px)}}
+@media(max-width:640px){header{grid-template-columns:minmax(0,1fr)}.hr{justify-items:start}.facts{gap:20px}.facts b{font-size:22px}input[type=range]{width:90px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td>div{text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);font-size:12.5px;flex:none;text-align:left;font-weight:400}.stack td.code{font-size:15px}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <h1 data-t="h1">Antares: how the PV mounting is assembled</h1>
+  <div class="hr">
+    <div class="lang" role="group" aria-label="Language / Мова"><button data-l="en" aria-pressed="true">EN</button><button data-l="ua" aria-pressed="false">UA</button></div>
+    <div class="facts">
+      <div><b>7</b><span data-t="f1">assembly nodes</span></div>
+      <div><b>4</b><span data-t="f2">close-up details</span></div>
+      <div><b>72</b><span data-t="f3">spec items</span></div>
+    </div>
+  </div>
+  <p class="src" data-t="src"></p>
+</header>
+
+<nav class="band" id="tabs" role="tablist" aria-label="Nodes"></nav>
+
+<main class="band work">
+  <section class="stage" aria-label="3D">
+    <div class="view" id="view"><canvas id="cv" tabindex="0" aria-label="3D"></canvas><div id="labels"></div><div id="msg" data-t="load">Loading 3D…</div></div>
+    <div class="hud">
+      <div class="grp">
+        <button id="prev">◀</button>
+        <span id="stepNo">—</span>
+        <button id="next">▶</button>
+      </div>
+      <button id="play" aria-pressed="false">Assemble</button>
+      <div class="grp">
+        <button id="vAll" data-t="whole">Whole node</button>
+        <button id="vClose" data-t="close">Close-up</button>
+      </div>
+      <label><span data-t="exp">Explode</span> <input id="exp" type="range" min="0" max="100" value="0"></label>
+      <label><input id="see" type="checkbox"> <span data-t="see">See-through modules</span></label>
+      <label><input id="dim" type="checkbox" checked> <span data-t="dim">Dimensions</span></label>
+      <label><input id="lbl" type="checkbox" checked> <span data-t="lbl">Labels</span></label>
+    </div>
+  </section>
+  <aside class="side">
+    <h2 id="nT"></h2>
+    <p class="ref" id="nRef"></p>
+    <div class="fn" id="fn"></div>
+    <ol class="steps" id="steps"></ol>
+  </aside>
+</main>
+
+<section class="band parts">
+  <h2 data-t="parts">Parts of this node</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th data-t="thCode">Code</th><th data-t="thPart">Part</th><th class="q" data-t="thQty">Project qty</th><th data-t="thDwg">Dwg</th><th data-t="thCh">CHIKO drawing 04.12</th></tr></thead><tbody id="parts"></tbody></table></div>
+  <p class="legend" data-t="legend"></p>
+</section>
+
+<footer class="band"><p data-t="foot"></p></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const D2R=Math.PI/180;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const has3D=typeof THREE!=='undefined'&&typeof THREE.OrbitControls!=='undefined';
+let lang='en';try{const v=localStorage.getItem('antares-asm-lang');if(v==='ua'||v==='en')lang=v;}catch(e){}
+const T=a=>Array.isArray(a)?a[lang==='ua'?0:1]:String(a);
+const NUM=s=>lang==='ua'?String(s).replace(/(\d)\.(\d)/g,'$1,$2').replace(/(^|[^\d.,])(\d)(\d{3})(?!\d)/g,'$1$2 $3'):String(s);
+
+const UI={
+ h1:['Антарес: як складається кріплення','Antares: how the PV mounting is assembled'],
+ f1:['вузлів складання','assembly nodes'],f2:['вузли крупно','close-up details'],f3:['позиції специфікації','spec items'],
+ src:['Розміри — за специфікацією ES-ANT-RFQ-231126 rev. A від 23.11.2026, креслення D-01…D-12. Стан CHIKO — за кресленнями CK-ER-001-552-801…811 від 04.12.2026.','Dimensions per specification ES-ANT-RFQ-231126 rev. A of 23.11.2026, drawings D-01…D-12. CHIKO status per drawings CK-ER-001-552-801…811 of 04.12.2026.'],
+ load:['Завантаження 3D…','Loading 3D…'],fail:['3D-модель не завантажилася. Кроки складання і деталі — поруч і нижче.','The 3D model did not load. Steps and parts are beside and below.'],
+ whole:['Увесь вузол','Whole node'],close:['Зблизька','Close-up'],play:['Скласти','Assemble'],pause:['Пауза','Pause'],
+ exp:['Розібрати','Explode'],see:['Модулі прозорі','See-through modules'],dim:['Розміри','Dimensions'],lbl:['Підписи','Labels'],
+ prev:['Попередній крок','Previous step'],next:['Наступний крок','Next step'],tabs:['Вузли','Nodes'],det:['крупно','close-up'],
+ parts:['Деталі вузла','Parts of this node'],thCode:['Код','Code'],thPart:['Деталь','Part'],thQty:['К-сть на проєкт','Project qty'],thDwg:['Кресл.','Dwg'],thCh:['CHIKO, креслення 04.12','CHIKO drawing 04.12'],
+ legend:['✓ — відповідає нашому кресленню. ✗ — виправити. … — очікуємо від CHIKO. «Україна» — виготовлення або закупівля в Україні. «—» — у кресленнях CHIKO немає.','✓ matches our drawing. ✗ to correct. … pending from CHIKO. “Local” — made or bought in Ukraine. “—” not in the CHIKO drawings.'],
+ foot:['Моделі пояснюють, як складаються вузли; розміри деталей — за кресленнями специфікації. Де в описі вузла сказано «схема», відстані між опорами, крок хвилі чи положення умовні. Анкери, баластні блоки, стандартні метизи, лотки і деталі козирка в запит CHIKO не входять. E-Systems, Україна, 05.12.2026.','The models explain how the nodes go together; part dimensions follow the specification drawings. Where a node says “schematic”, support spacing, rib pitch or positions are indicative. Anchors, ballast blocks, standard fasteners, cable trays and canopy parts are not part of the CHIKO request. E-Systems, Ukraine, 05.12.2026.'],
+ step:[(i,n)=>`Крок ${i} з ${n}`,(i,n)=>`Step ${i} of ${n}`]
+};
+
+/* ---------- roof section 1-1 ---------- */
+function sectionSvg(){
+  const P=[[-0.58,16.15],[-0.13,15.86],[2.97,16.63],[5.9,17.34],[9.09,17.66],[11.96,17.38],[15.05,16.67],[17.87,15.9],[18.14,15.9],[20.97,16.67],[23.89,17.34],[27.08,17.66],[29.95,17.38],[33.03,16.69],[35.86,15.93],[36.39,15.9],[39.22,16.67],[42.14,17.34],[45.33,17.66],[48.19,17.38],[51.28,16.67],[54.11,15.9],[54.39,15.9],[57.21,16.67],[60.14,17.34],[63.33,17.66],[66.19,17.38],[69.28,16.67],[72.11,15.9],[72.68,15.91],[75.49,16.62],[78.6,17.35],[81.43,17.94],[84.5,18.15],[87.51,17.94],[90.62,17.31],[93.58,16.6],[96.49,15.96],[96.8,16.06]];
+  const SK=[[9.09,11.96],[27.08,29.95],[45.33,48.19],[63.33,66.19]];
+  const kx=300/97.4,ky=10,X=x=>(10+(x+0.58)*kx).toFixed(1),Y=h=>(82-(h-15.8)*ky).toFixed(1),ex=(ky/kx).toFixed(1);
+  const line=a=>a.map(p=>X(p[0])+','+Y(p[1])).join(' ');
+  let s=`<svg viewBox="0 0 320 132" role="img" aria-label="${esc(T(['Розріз 1-1 покрівлі цеху','Workshop roof section 1-1']))}">`;
+  s+=`<polyline points="${line(P)}" fill="none" stroke="currentColor" stroke-width="1.6"/>`;
+  SK.forEach(k=>s+=`<polygon points="${X(k[0])},${Y(17.93)} ${X(k[1])},${Y(17.93)} ${X(k[1])},${Y(17.38)} ${X(k[0])},${Y(17.66)}" fill="currentColor" opacity=".35"/>`);
+  s+=`<polyline points="${line(P.filter(p=>p[0]>=72.11))}" fill="none" stroke="var(--blue)" stroke-width="4" stroke-linejoin="round"/>`;
+  s+=`<defs><marker id="ah" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--red)"/></marker></defs>`;
+  s+=`<path d="M${X(80.2)} ${(+Y(17.62)-10).toFixed(1)} L${X(75.6)} ${(+Y(16.65)-10).toFixed(1)}" stroke="var(--red)" stroke-width="2" marker-end="url(#ah)"/><path d="M${X(88.8)} ${(+Y(17.67)-10).toFixed(1)} L${X(93.4)} ${(+Y(16.65)-10).toFixed(1)}" stroke="var(--red)" stroke-width="2" marker-end="url(#ah)"/>`;
+  s+=`<text x="316" y="16" text-anchor="end" font-size="13" font-weight="700" fill="var(--blue)">${esc(T(['у 3D: проліт 13–17, 24 м','in 3D: span 13–17, 24 m']))}</text>`;
+  s+=`<text x="4" y="${(+Y(17.93)-8).toFixed(1)}" font-size="13" fill="currentColor">${esc(T(['ліхтар','skylight']))}</text>`;
+  s+=`<text x="${X(36.1)}" y="${(+Y(15.9)+18).toFixed(1)}" text-anchor="middle" font-size="13" fill="currentColor">${esc(T(['ендова','valley']))}</text>`;
+  s+=`<text x="6" y="108" font-size="13" fill="var(--mute)">${esc(T(['вісь 1','axis 1']))}</text><text x="316" y="108" text-anchor="end" font-size="13" fill="var(--mute)">${esc(T(['вісь 17','axis 17']))}</text>`;
+  s+=`<text x="6" y="127" font-size="13" fill="var(--mute)">${esc(T(['масштаб по висоті ×'+ex.replace('.',','),'vertical scale ×'+ex]))}</text></svg>`;
+  return s;
+}
+
+/* ---------- node data ---------- */
+const NODES=[
+{id:'roof',ref:'D-11',tab:['Дах цеху (арка)','Workshop roof (arch)'],t:['Дах цеху: аркова покрівля, лаги на баласті, гільзи і шпильки','Workshop roof: arched roof, rails on ballast, sleeves and tie rods'],
+ fn:['Покрівля цеху не пласка, а аркова: п’ять прольотів (чотири по ≈18 м і один 24 м) з ендовами між ними; ухил граней — від 4° біля гребеня до 15° біля ендов. У 3D — проліт 13–17 (24 м) за розрізом 1-1 у натуральному масштабі. Лаги лежать на баласті вздовж будівлі й до покрівлі не кріпляться; на схилі модулі тягнуть їх униз. Шпильки з правою і лівою різьбою з’єднують усі лаги прольоту в один ланцюг через гребінь, і два схили врівноважують один одного. Тому муфта M10×50 під гільзою — головна деталь вузла (див. «Гільза і шпилька»). На прольотах 18 м по гребеню стоять ліхтарі: там напівряди кріпляться до каркаса ліхтаря — цей вузол у розробці й тут не показаний. Кількість модулів поперек арки в моделі — схема.','The workshop roof is not flat but arched: five spans (four of ≈18 m and one of 24 m) with valleys between them; facet slopes run from 4° at the ridge to 15° at the valleys. The 3D shows span 13–17 (24 m) from section 1-1 at true scale. The rails rest on ballast along the building and are not fixed to the roof; on the slope the modules pull them downhill. Tie rods with RH and LH threads join all rails of the span into one chain over the ridge, so the two slopes balance each other. That is why the M10×50 coupling nut under the sleeve is the key part (see “Sleeve & tie rod”). On the 18 m spans the ridge carries skylights: there the half-rows are tied to the skylight frame — that node is under design and not shown here. The number of modules across the arch in the model is schematic.'],svg:sectionSvg,
+ view:[-1,.5,.3],close:[],
+ steps:[
+  ['Баластні блоки 300×300×60 з матом — по дузі арки, кожен під ухилом своєї грані; під лагою через 1 200 мм, між гільзами. Під крайнім профілем — блоки без мата.','Ballast blocks 300×300×60 with mat follow the arch, each at the slope of its facet; under the rail at 1200 mm pitch, between the sleeves. Blocks under the edge profile have no mat.'],
+  ['Лаги 41×41×1,5 (P-01) уздовж будівлі, пазом догори, крок 1 323 мм по дузі — під кожним стиком довгих сторін модулів. Болт M8×20 + DIN 9021 крізь проріз спинки в муфту блока.','Rails 41×41×1.5 (P-01) along the building, slot up, 1323 mm pitch along the arch, one under each joint of the module long sides. Bolt M8×20 + DIN 9021 through the back slot into the block insert.'],
+  ['Гільза SL-01 знизу на лагу під стиком модулів і на стику двох лаг; 2 болти M10×60 з трубкою 14×1,75×38. Знизу приварена муфта M10×50 поперек лаги; права і ліва (червона мітка) чергуються від лаги до лаги.','Sleeve SL-01 from below on the rail at the module joint and at the joint of two rails; 2 bolts M10×60 with spacer tube 14×1.75×38. Coupling nut M10×50 welded underneath across the rail; RH and LH (red mark) alternate from rail to rail.'],
+  ['Шпильки R-01 з’єднують усі лаги в один ланцюг від ендови до ендови через гребінь: правий кінець — у праву муфту, лівий — у ліву муфту сусідньої лаги. Обертання за приварену гайку стягує обидві лаги; потім контргайки.','Tie rods R-01 join all rails into one chain from valley to valley over the ridge: the RH end goes into the RH nut, the LH end into the LH nut of the next rail. Turning by the welded middle nut pulls both rails; then the lock nuts.'],
+  ['Край ряду: крайній профіль P-03 між лагами. Кутник A-01: полиця 160 до лаги (M10×70), полиця 150 до профілю (2 × M10×60).','Row edge: edge profile P-03 between the rails. Angle bracket A-01: leg 160 to the rail (M10×70), leg 150 to the profile (2 × M10×60).'],
+  ['Модулі паралельно покрівлі, кожен під ухилом своєї ділянки арки. Середні притиски C-01 з гайкою M8 у пазу лаги, крайні Z33 (C-02) на крайньому профілі.','Modules parallel to the roof, each at the slope of its part of the arch. Mid clamps C-01 with M8 nut in the rail slot, end clamps Z33 (C-02) on the edge profile.']],
+ parts:[
+  ['—','Баластний блок 300×300×60 з муфтою M8 і матом','Ballast block 300×300×60 with M8 insert and mat','≈5 900','—','ua','Україна','Local'],
+  ['P-01','Лага 41×41×1,5, L 4 800, пазом догори','Rail 41×41×1.5, L 4800, slot up','1 159','D-01','ok','801 ✓ відповідає','801 ✓ matches'],
+  ['P-02','Лага 41×41×1,5, L 2 400','Rail 41×41×1.5, L 2400','99','D-01','ok','801 ✓','801 ✓'],
+  ['F-12','Болт M8×20 + шайба DIN 9021 у муфту блока','Bolt M8×20 + DIN 9021 washer into the block insert','6 541','—','ua','Україна','Local'],
+  ['SL-01R / L','Гільза П 45,5×35×2, L 200, з привареною муфтою M10×50, права / ліва (ліва позначена фарбою)','U-sleeve 45.5×35×2, L 200, with welded coupling nut M10×50, RH / LH (LH paint-marked)','1 073 + 1 073','D-02','fix','805 ✗ без муфти: додати муфту M10×50 RH / LH, різьбу прогнати після покриття','805 ✗ no coupling nut: add M10×50 RH / LH, re-tap after coating'],
+  ['F-01','Болт M10×60 + 2 шайби + гайка + трубка 14×1,75×38 усередині профілю','Bolt M10×60 + 2 washers + nut + spacer tube 14×1.75×38 inside the channel','4 293','D-02','ok','трубка — 806 ✓; болти — Україна','tube — 806 ✓; bolts — local'],
+  ['R-01','Шпилька-тяга M10, L 1 299, один кінець правий, другий лівий','Tie rod M10, L 1299, one end RH, the other LH','1 770','D-03','fix','807 / 809 ✗ Q235B — потрібен клас ≥ 4.8; 808 без лисок не підходить','807 / 809 ✗ Q235B — grade ≥ 4.8 required; 808 has no wrench flats'],
+  ['R-02','Шпилька через прохід, L 570–1 580','Passage tie rod, L 570–1580','77','D-03','none','— немає; відомість довжин надішлемо','— missing; we will send the length schedule'],
+  ['F-02 / F-03','Контргайки M10 праві / ліві','Lock nuts M10 RH / LH','3 694 / 1 847','—','ua','Україна','Local'],
+  ['P-03','Крайній профіль 41×41×1,5, L 1 263','Edge profile 41×41×1.5, L 1263','565','D-01','ok','803 ✓','803 ✓'],
+  ['A-01','Кутник 160 / 150, штаба 37×8','Angle bracket 160 / 150, flat bar 37×8','1 148','D-04','ok','810 ✓ одна деталь (права = ліва)','810 ✓ one part (RH = LH)'],
+  ['F-04 / F-05','Болти M10×70 (до лаги) і M10×60 (до профілю)','Bolts M10×70 (to rail) and M10×60 (to edge profile)','1 552 / 2 342','—','ua','Україна','Local'],
+  ['C-01','Притиск середній під раму 33 мм + M8×60 + гайка з пружиною','Mid clamp for 33 mm frame + M8×60 + spring nut','5 502','D-05','pend','… каталог, очікуємо','… catalogue, pending'],
+  ['C-02','Притиск крайній Z33 + M8×25 + гайка з пружиною','End clamp Z33 + M8×25 + spring nut','3 655','D-05','pend','… очікуємо','… pending'],
+  ['—','Модуль ZNSHINE ZXN8-BD132-730, 2384×1303×33','Module ZNSHINE ZXN8-BD132-730, 2384×1303×33','2 873','—','none','окреме постачання','separate supply']]},
+{id:'sleeve',det:1,ref:'D-02, D-03',tab:['Гільза і шпилька','Sleeve & tie rod'],t:['Гільза, муфта M10×50 і шпилька-тяга','U-sleeve, M10×50 coupling nut and tie rod'],
+ fn:['Головний вузол даху цеху. Гільза П 45,5×35×2 надівається на лагу знизу і кріпиться двома болтами M10×60 крізь заводські бічні отвори; трубка 14×1,75×38 усередині лаги не дає стиснути стінки. Під дном гільзи поперек лаги приварена муфта M10×50 (S17): на одній лазі — права різьба, на сусідній — ліва, позначена фарбою. Шпилька M10 має праву різьбу на одному кінці й ліву на другому (по 100 мм) і заходить у кожну муфту на 13–14 мм; посередині — приварена гайка під ключ. Обертання шпильки стягує обидві лаги одночасно. Клас шпильки — не нижче 4.8; різьбу муфт прогнати після цинкування.','The key node of the workshop roof. The U-sleeve 45.5×35×2 slides onto the rail from below and is held by two M10×60 bolts through the factory side holes; the 14×1.75×38 spacer tube inside the rail keeps the walls from being crushed. A coupling nut M10×50 (AF 17) is welded under the sleeve web, across the rail: RH thread on one rail, LH thread (paint-marked) on the next. The M10 tie rod has an RH thread at one end and an LH thread at the other (100 mm each) and goes 13–14 mm into each coupling nut; a welded hex nut in the middle takes the wrench. Turning the rod pulls both rails together. Rod grade 4.8 minimum; re-tap the coupling nut threads after galvanizing.'],
+ view:[-1,.55,.45],close:[[[0,62,0],210,[-.8,.03,-.6]],[[0,62,1323],210,[-.8,.03,.6]],[[0,60,660],700,[-1,.3,.12]]],
+ steps:[
+  ['Дві сусідні лаги 41×41×1,5 на баластних блоках, крок 1 323 мм.','Two neighbouring rails 41×41×1.5 on ballast blocks, 1323 mm pitch.'],
+  ['Гільза знизу на кожну лагу; 2 болти M10×60 з трубкою-розпіркою крізь бічні отвори Ø10,5 (крок 100). Муфта M10×50 під гільзою: на першій лазі права, на другій — ліва (червона мітка).','Sleeve from below on each rail; 2 bolts M10×60 with spacer tube through the Ø10.5 side holes (100 pitch). Coupling nut M10×50 under the sleeve: RH on the first rail, LH on the second (red mark).'],
+  ['Шпилька M10: правий кінець у праву муфту, лівий — у ліву. Обертати за приварену гайку посередині, доки лаги не стануть на крок 1 323.','Tie rod M10: RH end into the RH nut, LH end into the LH nut. Turn it by the welded middle nut until the rails sit at 1323 pitch.'],
+  ['Контргайки M10: права на правому кінці, ліва на лівому — затягнути до муфт.','Lock nuts M10: RH on the RH end, LH on the LH end — tighten against the coupling nuts.']],
+ parts:[
+  ['P-01','Лага 41×41×1,5','Rail 41×41×1.5','1 159','D-01','ok','801 ✓','801 ✓'],
+  ['SL-01R / L','Гільза П 45,5×35×2, L 200, муфта M10×50 права / ліва','U-sleeve 45.5×35×2, L 200, coupling nut M10×50 RH / LH','1 073 + 1 073','D-02','fix','805 ✗ без муфти — додати','805 ✗ no coupling nut — add'],
+  ['F-01','Болт M10×60 + 2 шайби + гайка + трубка 14×1,75×38','Bolt M10×60 + 2 washers + nut + spacer tube 14×1.75×38','4 293','D-02','ok','трубка — 806 ✓','tube — 806 ✓'],
+  ['R-01','Шпилька M10, L 1 299, права / ліва різьба по 100 мм, приварена гайка посередині','Tie rod M10, L 1299, RH / LH threads 100 mm each, welded middle nut','1 770','D-03','fix','809 ✗ Q235B — потрібен клас ≥ 4.8','809 ✗ Q235B — grade ≥ 4.8 required'],
+  ['F-02 / F-03','Контргайки M10 праві / ліві','Lock nuts M10 RH / LH','3 694 / 1 847','—','ua','Україна','Local'],
+  ['F-12','Болт M8×20 + шайба DIN 9021 у муфту блока','Bolt M8×20 + DIN 9021 washer into the block insert','6 541','—','ua','Україна','Local']]},
+{id:'edge',det:1,ref:'D-01, D-04',tab:['Край ряду','Row edge'],t:['Край ряду: крайній профіль і кутник','Row edge: edge profile and angle bracket'],
+ fn:['На краю ряду тягу від модулів бере крайній профіль P-03: він іде поперек лаг під краєм модулів (вісь — 12 мм від краю, рама спирається на нього на 8,5 мм) і кріпиться до кожної лаги кутником A-01. Кутник гнутий зі штаби 37×8: полиця 160 — до бічної стінки лаги, полиця 150 — до бічної стінки профілю. Отвори на осі штаби, тому правий і лівий кутники — одна деталь. Положення отворів (*) уточнюється пробним складанням із профілем.','At the row edge the module pull is taken by edge profile P-03: it runs across the rails under the module edge (axis 12 mm from the edge, the frame bears 8.5 mm on it) and is fixed to each rail with angle bracket A-01. The bracket is bent from 37×8 flat bar: leg 160 to the rail side wall, leg 150 to the profile side wall. The holes are on the bar centre line, so the RH and LH brackets are one part. Hole positions (*) to be confirmed by trial assembly with the channel.'],
+ view:[-.85,.75,.9],see:1,close:[[[60,85,70],210,[-.75,.55,.9]],[[-10,110,336],200,[-.85,.5,.35]]],
+ steps:[
+  ['Блок під кінцем лаги (з матом) і блок під крайнім профілем (без мата), впритул.','Block under the rail end (with mat) and block under the edge profile (no mat), side by side.'],
+  ['Лага P-01 і крайній профіль P-03 поперек неї; кінець профілю — 30 мм від осі лаги.','Rail P-01 and edge profile P-03 across it; the profile end is 30 mm from the rail axis.'],
+  ['Кутник A-01: полиця 160 — 2 болти M10×70 крізь лагу, полиця 150 — 2 болти M10×60 крізь профіль.','Angle bracket A-01: leg 160 with 2 bolts M10×70 through the rail, leg 150 with 2 bolts M10×60 through the profile.'],
+  ['Модуль: середній притиск C-01 на лазі, крайній Z33 (C-02) на профілі; гайки M8 з пружиною в пазах.','Module: mid clamp C-01 on the rail, end clamp Z33 (C-02) on the profile; M8 spring nuts in the slots.']],
+ parts:[
+  ['P-01','Лага 41×41×1,5','Rail 41×41×1.5','1 159','D-01','ok','801 ✓','801 ✓'],
+  ['P-03','Крайній профіль 41×41×1,5, L 1 263','Edge profile 41×41×1.5, L 1263','565','D-01','ok','803 ✓','803 ✓'],
+  ['A-01','Кутник 160 / 150, штаба 37×8','Angle bracket 160 / 150, flat bar 37×8','1 148','D-04','ok','810 ✓ одна деталь','810 ✓ one part'],
+  ['F-04 / F-05','Болти M10×70 і M10×60 з шайбами і гайками','Bolts M10×70 and M10×60 with washers and nuts','1 552 / 2 342','—','ua','Україна','Local'],
+  ['C-01','Притиск середній + M8×60 + гайка з пружиною','Mid clamp + M8×60 + spring nut','5 502','D-05','pend','… очікуємо','… pending'],
+  ['C-02','Притиск крайній Z33 + M8×25 + гайка з пружиною','End clamp Z33 + M8×25 + spring nut','3 655','D-05','pend','… очікуємо','… pending']]},
+{id:'channel',det:1,ref:'D-01, D-05',tab:['Профіль і притиск','Channel & clamp'],t:['Профіль 41×41, гайка з пружиною і притиск','41×41 channel, spring nut and module clamp'],
+ fn:['Усі лаги, рейки й траверси — один профіль 41×41 (t 1,5 / 2,0 / 2,5) пазом догори. Бічні отвори Ø10,5 на половині висоти з кроком 100 мм від базового торця (50 або 25 мм), у спинці — прорізи 13,5×30 з кроком 50 мм. Притиск модуля кріпиться болтом M8 у гайку з пружиною: гайку вводять у паз 22 мм, повертають на 90°, і вона стає під відгини. Притиски — лише на довгих сторонах модуля, заходження на раму 8–12 мм, момент 16–20 Н·м. CHIKO пропонує профіль S250GD з покриттям ZM275, переріз 41×41,3, паз 21,3 — відповідає.','All rails and cross-bars are one 41×41 channel (t 1.5 / 2.0 / 2.5), slot up. Side holes Ø10.5 at mid-height, 100 mm pitch from the datum end (50 or 25 mm); back slots 13.5×30 at 50 mm pitch. The module clamp is held by an M8 bolt in a spring nut: the nut goes into the 22 mm slot, is turned 90° and sits under the lips. Clamps on the module long sides only, 8–12 mm on the frame, torque 16–20 N·m. CHIKO offers S250GD with ZM275 coating, section 41×41.3, slot 21.3 — matches.'],
+ view:[-1,.6,.75],close:[[[0,170,0],130,[-1,.3,.55]],[[300,205,0],150,[-.55,.6,1]],[[60,191,-260],150,[-.45,1,-.55]]],
+ steps:[
+  ['Профіль 41×41 з перфорацією: отвори Ø10,5 крок 100, прорізи 13,5×30 крок 50.','41×41 channel with perforation: Ø10.5 holes at 100 pitch, 13.5×30 slots at 50 pitch.'],
+  ['Гайка M8 з пружиною: увести в паз, повернути на 90° — гайка під відгинами, пружина тримає її в будь-якому місці.','M8 spring nut: insert into the slot and turn 90° — the nut sits under the lips, the spring holds it anywhere along the channel.'],
+  ['Рами двох модулів на профілі з зазором 20 мм.','Frames of two modules on the channel with a 20 mm gap.'],
+  ['Середній притиск і болт M8×60 A2 у гайку; момент 16–20 Н·м.','Mid clamp and bolt M8×60 A2 into the nut; torque 16–20 N·m.']],
+ parts:[
+  ['P-01…P-14','Профіль 41×41, t 1,5 / 2,0 / 2,5, перфорований','Slotted channel 41×41, t 1.5 / 2.0 / 2.5','≈2 900','D-01','ok','801–804 ✓ S250GD, ZM275','801–804 ✓ S250GD, ZM275'],
+  ['N-01','Гайка M8 з пружиною під паз 41×41','M8 spring channel nut for 41×41','1 248 + у комплектах','D-05','pend','… очікуємо','… pending'],
+  ['C-01','Притиск середній під раму 33 мм + M8×60 A2','Mid clamp for 33 mm frame + M8×60 A2','5 502','D-05','pend','… каталог, очікуємо','… catalogue, pending']]},
+{id:'facade',ref:'D-06, D-12',tab:['Фасад','Facade'],t:['Фасад: кронштейн, вертикальна рейка, модуль','Facade: bracket, vertical rail, module'],
+ fn:['Модулі висять на двох вертикальних рейках, тильна грань модуля — 160 мм від стіни, спинка рейки — 119 мм. Паз кронштейна дає ±20 мм, щоб вирівняти площину модулів на нерівній стіні (див. «Кронштейн фасаду»).','Modules hang on two vertical rails, the module back 160 mm from the wall and the rail back 119 mm. The bracket slot gives ±20 mm to even out the module plane on an uneven wall (see “Facade bracket”).'],
+ view:[.55,.3,1],close:[[[4248,1601,100],300,[1,.22,.08]]],
+ steps:[
+  ['Кронштейни BR-01 на стіну: 1 анкер M10 у полицю 60, полиця 180 — виліт від стіни. По 2 кронштейни на рейку, ±450 мм від центру модуля.','Brackets BR-01 on the wall: 1 anchor M10 through leg 60, leg 180 projects from the wall. 2 brackets per rail, ±450 mm from the module centre.'],
+  ['Рейки P-11 41×41×2,0, L 1 400, вертикально, пазом до модуля, 540 мм від торців модуля. Болт M10×60 крізь паз 13×53 і обидві стінки рейки.','Rails P-11 41×41×2.0, L 1400, vertical, slot towards the module, 540 mm from the module ends. Bolt M10×60 through slot 13×53 and both rail walls.'],
+  ['Модулі горизонтально. 4 крайні притиски 80 мм (C-03) на модуль — на довгих сторонах, гайка M8 з пружиною в пазу рейки.','Modules in landscape. 4 end clamps 80 mm (C-03) per module on the long sides, M8 spring nut in the rail slot.'],
+  ['Трос безпеки Ø3 AISI 316: петля від рами модуля до гайки-вушка M8 на рейці.','Safety rope Ø3 AISI 316: a loop from the module frame to an M8 eye nut on the rail.']],
+ parts:[
+  ['BR-01','Кронштейн фасаду 60×180×5, ширина 80, паз 13×53','Facade bracket 60×180×5, width 80, slot 13×53','1 118','D-06','fix','811 ✗ паз 13×50 — потрібен 13×53 (±20 мм)','811 ✗ slot 13×50 — 13×53 required (±20 mm)'],
+  ['—','Анкер M10 у стіну','Wall anchor M10','≈1 140','—','ua','після випробувань на вирив','after pull-out tests'],
+  ['P-11','Рейка 41×41×2,0, L 1 400, вертикально','Rail 41×41×2.0, L 1400, vertical','544','D-01','ok','802 ✓','802 ✓'],
+  ['P-12','Рейка 41×41×2,0, L 4 800 — стіни АБК, різати на місці','Rail 41×41×2.0, L 4800 — ABK walls, cut on site','6','D-01','ok','802 ✓','802 ✓'],
+  ['F-06','Болт M10×60 + 2 шайби DIN 9021 + гайка — крізь паз і обидві стінки рейки','Bolt M10×60 + 2 DIN 9021 washers + nut — through the slot and both rail walls','1 139','—','ua','Україна','Local'],
+  ['C-03','Притиск крайній 80 мм під раму 33 мм','End clamp 80 mm for 33 mm frame','1 265','D-05','pend','… очікуємо','… pending'],
+  ['N-01 / F-14','Гайка M8 з пружиною + болт M8×50 A2','M8 spring channel nut + bolt M8×50 A2','1 248','D-05','pend','гайка — очікуємо; болт — Україна','nut — pending; bolt — local'],
+  ['F-16…F-19','Трос безпеки Ø3 AISI 316, гайка-вушко M8, коуш, обтискна втулка','Safety rope Ø3 AISI 316, eye nut M8, thimble, crimp ferrule',['321 компл.','321 sets'],'—','ua','Україна','Local']]},
+{id:'bracket',det:1,ref:'D-06',tab:['Кронштейн фасаду','Facade bracket'],t:['Кронштейн фасаду і рейка','Facade bracket and rail'],
+ fn:['Кронштейн гнутий з листа 5 мм, ширина 80. Полиця 60 — на стіну, 1 анкер M10 (отвір Ø11). Полиця 180 — виліт від стіни з пазом 13×53: вісь паза на 139,5 мм від стіни, регулювання ±20 мм. Рейка 41×41×2,0 стоїть боковою стінкою до кронштейна; болт M10×60 з шайбами DIN 9021 проходить крізь паз і обидві стінки рейки. Спинка рейки — 119 мм від стіни, тильна грань модуля — 160 мм. У кресленні CHIKO паз 13×50 — потрібен 13×53.','The bracket is bent from 5 mm sheet, 80 wide. Leg 60 goes on the wall with 1 anchor M10 (Ø11 hole). Leg 180 projects from the wall with a 13×53 slot centred 139.5 mm from the wall, ±20 mm adjustment. The 41×41×2.0 rail sits with its side wall against the bracket; an M10×60 bolt with DIN 9021 washers goes through the slot and both rail walls. Rail back 119 mm from the wall, module back 160 mm. The CHIKO drawing shows slot 13×50 — 13×53 is required.'],
+ view:[-1,.55,.85],see:1,close:[[[-25,500,100],210,[-1,.25,.3]],[[0,705,175],160,[-.7,.7,.8]]],
+ steps:[
+  ['Кронштейн BR-01 на стіну, анкер M10 крізь полицю 60.','Bracket BR-01 on the wall, anchor M10 through leg 60.'],
+  ['Рейка P-11 боковою стінкою до полиці 180; болт M10×60 + 2 шайби DIN 9021 крізь паз і рейку. Виставити площину і затягнути.','Rail P-11 with its side wall against leg 180; bolt M10×60 + 2 DIN 9021 washers through the slot and the rail. Set the plane and tighten.'],
+  ['Модуль на рейку; крайній притиск 80 мм (C-03) з болтом M8×50 у гайку з пружиною.','Module on the rail; end clamp 80 mm (C-03) with bolt M8×50 into the spring nut.']],
+ parts:[
+  ['BR-01','Кронштейн фасаду 60×180×5, ширина 80, паз 13×53','Facade bracket 60×180×5, width 80, slot 13×53','1 118','D-06','fix','811 ✗ паз 13×50 — потрібен 13×53','811 ✗ slot 13×50 — 13×53 required'],
+  ['—','Анкер M10 у стіну','Wall anchor M10','≈1 140','—','ua','після випробувань на вирив','after pull-out tests'],
+  ['P-11','Рейка 41×41×2,0, L 1 400','Rail 41×41×2.0, L 1400','544','D-01','ok','802 ✓','802 ✓'],
+  ['F-06','Болт M10×60 + 2 шайби DIN 9021 + гайка','Bolt M10×60 + 2 DIN 9021 washers + nut','1 139','—','ua','Україна','Local'],
+  ['C-03','Притиск крайній 80 мм + M8×50 A2 + гайка з пружиною','End clamp 80 mm + M8×50 A2 + spring nut','1 265','D-05','pend','… очікуємо','… pending']]},
+{id:'canopy',ref:'D-07, D-08',tab:['Козирок 25°','Canopy 25°'],t:['Козирок 25°: пластини, консоль, підкіс','Canopy 25°: wall plates, arm, brace'],
+ fn:['Козирок 25° на стіні будівлі. Деталі козирка виготовляємо в Україні — у запиті CHIKO їх немає. Крок консолей у моделі — схема.','25° canopy on the building wall. Canopy parts are made in Ukraine and are not in the CHIKO request. Arm spacing in the model is schematic.'],
+ view:[.95,.3,1],close:[[[400,2450,420],400,[.9,-.12,.55]],[[400,2800,80],170,[1,.25,.7]]],
+ steps:[
+  ['Пластини PL-01 (верхня) і PL-02 (нижня, на 900 мм нижче) на стіну, по 2 анкери M12.','Plates PL-01 (top) and PL-02 (bottom, 900 mm lower) on the wall, 2 anchors M12 each.'],
+  ['Консоль K-01: сплющений кінець між щоки PL-01, болт M10×70; консоль іде вниз під 25°.','Arm K-01: flattened end between the cheeks of PL-01, bolt M10×70; the arm slopes down at 25°.'],
+  ['Підкіс K-02: від щік PL-02 до наскрізного отвору консолі на 1 056 мм від торця (виліт 930 мм), болти M10×70.','Brace K-02: from the PL-02 cheeks to the through hole of the arm 1056 mm from its end (930 mm reach), bolts M10×70.'],
+  ['Модулі на консолі, 2 консолі на модуль; крайні притиски 80 мм (C-03).','Modules on the arms, 2 arms per module; end clamps 80 mm (C-03).']],
+ parts:[
+  ['PL-01','Пластина верхня 120×220×12 зі щоками 6 мм','Top plate 120×220×12 with 6 mm cheeks','68','D-08','ua','Україна (знято з запиту)','Local (removed from RFQ)'],
+  ['PL-02','Пластина нижня 120×160×12 зі щоками 6 мм','Bottom plate 120×160×12 with 6 mm cheeks','68','D-08','ua','Україна','Local'],
+  ['K-01','Консоль 41×41×2,5, L 1 410, сплющений кінець','Arm 41×41×2.5, L 1410, flattened end','68','D-07','ua','Україна','Local'],
+  ['K-02','Підкіс 41×41×2,5, L 1 100, сплющені кінці','Brace 41×41×2.5, L 1100, flattened ends','68','D-07','ua','Україна','Local'],
+  ['F-04','Болт M10×70 + гайка + 2 шайби','Bolt M10×70 + nut + 2 washers',['у складі 1 552','within 1552'],'—','ua','Україна','Local'],
+  ['—','Анкер M12, 2 на пластину','Anchor M12, 2 per plate','≈280','—','ua','після випробувань на вирив','after pull-out tests'],
+  ['C-03','Притиск крайній 80 мм','End clamp 80 mm',['у складі 1 265','within 1265'],'D-05','pend','… очікуємо','… pending']]},
+{id:'domik',ref:'D-09',tab:['АБК: домік 15°','ABK: dual-tilt'],t:['Дах АБК: опора «домік» 15°','ABK roof: dual-tilt support 15°'],
+ fn:['Модулі на південну і північну грані. Кут 15,36° задають заводські отвори: 2 700 мм між шарнірами на лазі і 1 400 мм між отворами балки, тож нічого не свердлиться.','Modules face south and north. The 15.36° angle comes from the factory holes: 2700 mm between the hinges on the base and 1400 mm between the beam holes, so nothing is drilled.'],
+ view:[-.55,.5,1],close:[[[1375,280,0],420,[-.2,.1,-1]],[[1375,140,0],150,[-.5,.3,-1]]],
+ steps:[
+  ['4 баластні блоки з матом на опору.','4 ballast blocks with mat per support.'],
+  ['Лага P-04, L 2 750, на блоки; болти M8×20 + DIN 9021 у муфти.','Base rail P-04, L 2750, on the blocks; bolts M8×20 + DIN 9021 into the inserts.'],
+  ['Балки P-05, L 1 450, з обох боків лаги, стінка до стінки; шарніри M10×100 у заводських отворах на 25 мм від торців лаги.','Beams P-05, L 1450, on both sides of the base, wall to wall; hinges M10×100 in factory holes 25 mm from the base ends.'],
+  ['П-кронштейн U-01 посередині лаги (M10×60 крізь проріз, гайка знизу), стійка P-06 у вухах (M10×65). Вершина — один болт M10×140 крізь балку, стійку і балку.','U-bracket U-01 at the middle of the base (M10×60 through the slot, nut below), post P-06 in the lugs (M10×65). Apex: one bolt M10×140 through beam, post and beam.'],
+  ['Модулі на південну і північну грані; крайні притиски C-06 на кінцях балок.','Modules on the south and north faces; end clamps C-06 at the beam ends.']],
+ parts:[
+  ['P-04','Лага 41×41×1,5, L 2 750','Base rail 41×41×1.5, L 2750','29','D-01','ok','803 ✓','803 ✓'],
+  ['P-05','Балка 41×41×1,5, L 1 450, дві на опору','Beam 41×41×1.5, L 1450, two per support','58','D-01','ok','803 ✓','803 ✓'],
+  ['P-06','Стійка 41×41×1,5, L 365','Post 41×41×1.5, L 365','29','D-01','ok','803 ✓ (відступ a = 25 підтвердити)','803 ✓ (end distance a = 25 to confirm)'],
+  ['U-01','П-кронштейн шарнірний, нерж. 304, t 3, тип 1','Hinged U-bracket, stainless 304, t 3, type 1','29','D-09','none','— немає в кресленнях','— not in the drawings'],
+  ['F-10','Болт M10×100 — шарніри балок','Bolt M10×100 — beam hinges','60','—','ua','Україна','Local'],
+  ['F-11','Болт M10×140 — вершина: балка, стійка, балка','Bolt M10×140 — apex: beam, post, beam','30','—','ua','Україна','Local'],
+  ['F-09 / F-07','Болти M10×65 (вуха — стійка) і M10×60 (кронштейн — лага)','Bolts M10×65 (lugs to post) and M10×60 (bracket to base)','30 / 90','—','ua','Україна','Local'],
+  ['C-06','Притиск крайній під раму 33 мм + M8×25','End clamp for 33 mm frame + M8×25','279','D-05','pend','… очікуємо','… pending'],
+  ['—','Баластний блок з матом, 4 на опору','Ballast block with mat, 4 per support','—','—','ua','Україна','Local']]},
+{id:'triangle',ref:'D-09',tab:['АБК: трикутник 15°','ABK: 15° triangle'],t:['Дах АБК: трикутник 15° з шарніром','ABK roof: 15° triangle with hinge'],
+ fn:['Модуль на південь. Шарнір на П-кронштейні U-02 дає зібрати трикутник без свердління: усі болти — у заводських отворах профілю 41×41. Діагоналі P-10 — за кресленнями КМ, у моделі не показані.','Module facing south. The hinge on U-bracket U-02 lets the triangle be assembled without drilling: all bolts go through factory holes of the 41×41 channel. Diagonals P-10 follow the structural drawings and are not shown.'],
+ view:[-.8,.55,1],close:[[[180,110,0],260,[-.7,.4,1]]],
+ steps:[
+  ['Лага P-07, L 1 550, на 2 блоки з матом; болти M8×20 у муфти на 25 і 1 525 мм від південного торця.','Base rail P-07, L 1550, on 2 blocks with mat; bolts M8×20 into the inserts 25 and 1525 mm from the south end.'],
+  ['П-кронштейн U-02 (15°) прикручений до спинки балки P-08; вуха охоплюють лагу, шарнірний болт M10 крізь вуха і бічні отвори лаги на 125 мм від торця.','U-bracket U-02 (15°) bolted to the back of beam P-08; the lugs embrace the base, hinge bolt M10 through the lugs and the base side holes 125 mm from the end.'],
+  ['Стійка P-09, L 448, плоскою стінкою до лаги і балки, на 1 425 мм від південного торця; болти в заводських отворах.','Post P-09, L 448, its back against base and beam, 1425 mm from the south end; bolts in factory holes.'],
+  ['Модуль на дві балки: 2 трикутники на модуль, 1 400 мм між ними; крайні притиски C-06.','Module on two beams: 2 triangles per module, 1400 mm apart; end clamps C-06.']],
+ parts:[
+  ['P-07','Лага 41×41×1,5, L 1 550','Base rail 41×41×1.5, L 1550','19','D-01','ok','803 ✓','803 ✓'],
+  ['P-08','Балка 41×41×1,5, L 1 419','Beam 41×41×1.5, L 1419','19','D-01','ok','803 ✓ (a = 25 підтвердити)','803 ✓ (a = 25 to confirm)'],
+  ['P-09','Стійка 41×41×1,5, L 448','Post 41×41×1.5, L 448','19','D-01','ok','803 ✓ (a = 25 підтвердити)','803 ✓ (a = 25 to confirm)'],
+  ['P-10','Діагональ 41×41×1,5, L 1 100','Diagonal brace 41×41×1.5, L 1100','18','D-01','ok','801 ✓ (у моделі не показано)','801 ✓ (not shown in the model)'],
+  ['U-02','П-кронштейн шарнірний, нерж. 304, тип 2 (15°)','Hinged U-bracket, stainless 304, type 2 (15°)','19','D-09','none','— немає в кресленнях','— not in the drawings'],
+  ['F-07 / F-08','Болти M10×60 і M10×20 з фланцевою гайкою','Bolts M10×60 and M10×20 with flange nut','90 / 96','—','ua','Україна','Local'],
+  ['C-06','Притиск крайній під раму 33 мм + M8×25','End clamp for 33 mm frame + M8×25',['у складі 279','within 279'],'D-05','pend','… очікуємо','… pending']]},
+{id:'warehouse',ref:'D-10',tab:['Склад: міні-рейки','Warehouse: mini rails'],t:['Склад: міні-рейки на профнастилі','Warehouse: mini rails on trapezoidal sheet'],
+ fn:['Покрівля з профнастилу, суцільних рейок немає: міні-рейка під кожною точкою притиску. Крок хвилі і положення рейок у моделі — схема.','Trapezoidal sheet roof without continuous rails: a mini rail under each clamp point. Rib pitch and rail positions in the model are schematic.'],
+ view:[-.75,.9,1],close:[[[1313,80,500],230,[1,.45,.6]]],
+ steps:[
+  ['Міні-рейки M-01, 380 мм, з прокладкою EPDM — на хвилю профнастилу під кожною точкою притиску; 6 саморізів 5,5×25 з шайбою EPDM.','Mini rails M-01, 380 mm, with EPDM pad on the sheet rib under each clamp point; 6 self-drilling screws 5.5×25 with EPDM washer.'],
+  ['Пластина заземлення G-01 на рейку під притиск — пробиває анодування рами.','Grounding plate G-01 on the rail under the clamp; it pierces the frame anodizing.'],
+  ['Модулі на міні-рейки.','Modules on the mini rails.'],
+  ['Середні притиски C-05 між модулями, крайні C-06 на краях.','Mid clamps C-05 between modules, end clamps C-06 at the edges.']],
+ parts:[
+  ['M-01','Міні-рейка Al 380 мм з EPDM (CK-FTS-016 / 017 / 024)','Mini rail Al 380 mm with EPDM (CK-FTS-016 / 017 / 024)','685','D-10','pend','… каталог CHIKO, очікуємо','… CHIKO catalogue, pending'],
+  ['M-02','Саморіз 5,5×25 з шайбою EPDM, 6 на рейку','Self-drilling screw 5.5×25 with EPDM washer, 6 per rail','4 109','D-10','ua','Україна','Local'],
+  ['G-01','Пластина заземлювальна під притиск (CK-GTC)','Grounding plate under the clamp (CK-GTC)','321','D-10','pend','… каталог, очікуємо','… catalogue, pending'],
+  ['C-05','Притиск середній під раму 33 мм + M8×25','Mid clamp for 33 mm frame + M8×25','564','D-05','pend','… очікуємо','… pending'],
+  ['C-06','Притиск крайній під раму 33 мм + M8×25','End clamp for 33 mm frame + M8×25','279','D-05','pend','… очікуємо','… pending']]},
+{id:'trays',ref:'D-01, D-10',tab:['Опори лотків','Cable tray supports'],t:['Опора кабельного лотка на даху','Cable tray support on the roof'],
+ fn:['Лотки на даху стоять на баласті, як і лаги; до покрівлі нічого не кріпиться. Відстань між опорами в моделі — схема.','Trays on the roof stand on ballast like the rails; nothing is fixed to the roof. Support spacing in the model is schematic.'],
+ view:[-.9,.7,1],close:[[[0,100,25],230,[-.8,.5,1]]],
+ steps:[
+  ['Баластний блок з матом під кожною опорою лотка.','Ballast block with mat under each tray support.'],
+  ['Траверса P-14 41×41×2,5, L 200, пазом догори; болт M8×20 + DIN 9021 крізь проріз у муфту блока.','Cross-bar P-14 41×41×2.5, L 200, slot up; bolt M8×20 + DIN 9021 through the slot into the block insert.'],
+  ['Лоток 100×50 на траверси; болт M8×20 з гайкою з пружиною в пазу траверси.','Tray 100×50 on the cross-bars; bolt M8×20 with spring nut in the cross-bar slot.'],
+  ['Кришка лотка.','Tray cover.']],
+ parts:[
+  ['P-14','Траверса 41×41×2,5, L 200','Cross-bar 41×41×2.5, L 200','391','D-01','ok','804 ✓','804 ✓'],
+  ['F-12','Болт M8×20 + шайба DIN 9021 у муфту блока','Bolt M8×20 + DIN 9021 washer into the block insert',['у складі 6 541','within 6541'],'—','ua','Україна','Local'],
+  ['F-13','Болт M8×20 + гайка M8 з пружиною + шайба — лоток до траверси','Bolt M8×20 + M8 spring nut + washer — tray to cross-bar','816','—','ua','Україна','Local'],
+  ['TR-01','Лоток перфорований 100×50 з кришкою, секція 3 м','Perforated tray 100×50 with cover, 3 m section',['977 м','977 m'],'—','ua','Україна (CHIKO лотків не робить)','Local (CHIKO has no trays)'],
+  ['T-01 / T-02','Кронштейн лотка на стіну; сідло до профнастилу','Tray wall bracket; saddle for trapezoidal sheet','515 / 117','D-10','none','— немає; у моделі не показано','— missing; not shown'],
+  ['—','Баластний блок з матом','Ballast block with mat','—','—','ua','Україна','Local']]}
+];
+
+/* ---------- page text ---------- */
+const $=id=>document.getElementById(id);
+const tabs=$('tabs'),stepsEl=$('steps'),partsEl=$('parts'),nT=$('nT'),nRef=$('nRef'),fnEl=$('fn'),stepNo=$('stepNo'),msg=$('msg'),labelsEl=$('labels'),view=$('view');
+const prevB=$('prev'),nextB=$('next'),playB=$('play'),expEl=$('exp'),seeChk=$('see'),lblChk=$('lbl'),dimChk=$('dim');
+let ni=0,step=0,playing=null;
+function renderTabs(){tabs.setAttribute('aria-label',T(UI.tabs));tabs.innerHTML=NODES.map((n,i)=>`<button role="tab" id="tab-${n.id}" class="${n.det?'det':''}" aria-selected="${i===ni}" data-i="${i}">${esc(T(n.tab))}<small>${n.det?esc(T(UI.det))+' ':''}${esc(n.ref)}</small></button>`).join('');}
+function renderStatic(){
+  document.documentElement.lang=lang==='ua'?'uk':'en';
+  document.title=T(['Антарес · складання кріплення','Antares · PV mounting assembly']);
+  document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;if(UI[k])e.textContent=T(UI[k]);});
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===lang)));
+  prevB.setAttribute('aria-label',T(UI.prev));nextB.setAttribute('aria-label',T(UI.next));
+  playB.textContent=T(playing?UI.pause:UI.play);
+}
+function renderText(){
+  const n=NODES[ni];
+  nT.textContent=T(n.t);nRef.textContent=(lang==='ua'?'Креслення ':'Drawings ')+n.ref;
+  fnEl.innerHTML='<p>'+esc(T(n.fn))+'</p>'+(n.svg?n.svg():'');
+  stepsEl.innerHTML=n.steps.map((s,i)=>`<li data-i="${i}"><div><p>${esc(T(s))}</p></div></li>`).join('');
+  const L=(ua,en)=>esc(T([ua,en]));
+  partsEl.innerHTML=n.parts.map(p=>`<tr><td class="code" data-l="${L('Код','Code')}"><div>${esc(p[0])}</div></td><td data-l="${L('Деталь','Part')}"><div>${esc(T([p[1],p[2]]))}</div></td><td class="q" data-l="${L('К-сть','Qty')}"><div>${esc(T(p[3]))}</div></td><td data-l="${L('Кресл.','Dwg')}"><div>${esc(p[4])}</div></td><td data-l="CHIKO 04.12"><div class="st ${p[5]}">${esc(T([p[6],p[7]]))}</div></td></tr>`).join('');
+}
+function markSteps(){
+  const n=NODES[ni];
+  [...stepsEl.children].forEach((li,i)=>{li.className=i<step?'done':i===step?'cur':'next';});
+  stepNo.textContent=T(UI.step)(step+1,n.steps.length);
+}
+
+/* ---------- 3D ---------- */
+let parts=[],setStep3D=()=>{},build3D=()=>{},fit=()=>{},redraw=()=>{},seeSet=()=>{};
+if(has3D){
+  msg.hidden=true;
+  const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+  const UP=V(0,1,0),DOWN=V(0,-1,0),X=V(1,0,0),Zv=V(0,0,1);
+  const renderer=new THREE.WebGLRenderer({canvas:$('cv'),antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.outputEncoding=THREE.sRGBEncoding;
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(32,1,5,90000);
+  const controls=new THREE.OrbitControls(camera,renderer.domElement);
+  controls.enableDamping=true;controls.dampingFactor=.12;controls.screenSpacePanning=true;
+  scene.add(new THREE.HemisphereLight(0xffffff,0x80868d,.78));
+  const sun=new THREE.DirectionalLight(0xffffff,.85);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0004;scene.add(sun);scene.add(sun.target);
+  const fill=new THREE.DirectionalLight(0xdfe6ff,.3);fill.position.set(1,.4,-1);scene.add(fill);
+  const root=new THREE.Group();scene.add(root);
+  let dirty=true;
+
+  /* materials */
+  const mat=(c,m,r,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,metalness:m,roughness:r},o||{}));
+  const MT={zam:mat(0xb3bbc2,.5,.42),hdg:mat(0x868d93,.45,.55),ss:mat(0xdde1e4,.7,.28),alu:mat(0xcfd3d7,.55,.35),bolt:mat(0x7c8388,.55,.45),a2:mat(0xc6cacd,.65,.3),rod:mat(0x8e969c,.5,.5),conc:mat(0xb0aca4,0,.95),rub:mat(0x26272a,0,.9),red:mat(0xe4002b,.05,.6),weld:mat(0x4b4f53,.3,.7),wall:mat(0xd9d3c9,0,.95),roof:mat(0x4a4f56,0,.92),pave:mat(0xbfc2c4,0,.95),sheet:mat(0x8e99a2,.4,.5),tray:mat(0xa5acb1,.45,.5),pvc:mat(0x7088a8,0,.6),epdm:mat(0x1d1e20,0,.9),gl:mat(0x18254a,.1,.35)};
+  MT.ghost=MT.zam.clone();MT.ghost.transparent=true;MT.ghost.opacity=.3;MT.ghost.depthWrite=false;MT.ghost.userData.noHi=true;
+  MT.hole=new THREE.MeshBasicMaterial({color:0x1a1c1f});
+  const thrTex=lh=>{const c=document.createElement('canvas');c.width=64;c.height=64;const x=c.getContext('2d');x.fillStyle='#b7bdc2';x.fillRect(0,0,64,64);x.strokeStyle='#596066';x.lineWidth=6;for(let k=-2;k<6;k++){x.beginPath();const y0=k*16;if(lh){x.moveTo(0,y0+16);x.lineTo(64,y0);}else{x.moveTo(0,y0);x.lineTo(64,y0+16);}x.stroke();}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;return t;};
+  MT.thrR=mat(0xffffff,.45,.45,{map:thrTex(0)});MT.thrL=mat(0xffffff,.45,.45,{map:thrTex(1)});MT.thrA=mat(0xf2f4f6,.55,.35,{map:thrTex(0)});
+  const tc=document.createElement('canvas');tc.width=1024;tc.height=560;
+  {const x=tc.getContext('2d');x.fillStyle='#14213d';x.fillRect(0,0,1024,560);x.strokeStyle='#2d4675';x.lineWidth=2;for(let i=1;i<22;i++){const p=i*1024/22;x.beginPath();x.moveTo(p,0);x.lineTo(p,560);x.stroke();}for(let j=1;j<6;j++){const p=j*560/6;x.beginPath();x.moveTo(0,p);x.lineTo(1024,p);x.stroke();}x.strokeStyle='#5470a3';x.lineWidth=4;x.beginPath();x.moveTo(512,0);x.lineTo(512,560);x.stroke();x.strokeStyle='#c3c8cd';x.lineWidth=7;x.strokeRect(3.5,3.5,1017,553);}
+  const tex=new THREE.CanvasTexture(tc);tex.encoding=THREE.sRGBEncoding;tex.anisotropy=4;
+  MT.glass=mat(0xffffff,.05,.5,{map:tex});MT.frame=mat(0xc3c8cd,.6,.35);MT.back=mat(0xe8e8e6,0,.8);
+  [MT.glass,MT.frame,MT.back,MT.gl].forEach(m=>m.userData.noHi=true);
+
+  /* geometry helpers */
+  const GC={},cache=(k,f)=>GC[k]||(GC[k]=f());
+  const V2=p=>p.map(q=>new THREE.Vector2(q[0],q[1]));
+  const shapeOf=(pts,holes)=>{const s=new THREE.Shape(V2(pts));(holes||[]).forEach(h=>s.holes.push(new THREE.Path(V2(h))));return s;};
+  const circ=(cx,cy,r,n)=>{n=n||20;const a=[];for(let i=0;i<n;i++){const t=i/n*Math.PI*2;a.push([cx+r*Math.cos(t),cy+r*Math.sin(t)]);}return a;};
+  const stad=(cx,cy,l,w,n)=>{n=n||8;const r=w/2,a=l/2-r,p=[];for(let i=0;i<=n;i++){const t=-Math.PI/2+i/n*Math.PI;p.push([cx+a+r*Math.cos(t),cy+r*Math.sin(t)]);}for(let i=0;i<=n;i++){const t=Math.PI/2+i/n*Math.PI;p.push([cx-a+r*Math.cos(t),cy+r*Math.sin(t)]);}return p;};
+  const rect=(x0,y0,x1,y1)=>[[x0,y0],[x1,y0],[x1,y1],[x0,y1]];
+  const ext=(k,pts,holes,depth)=>cache('x'+k,()=>new THREE.ExtrudeGeometry(shapeOf(pts,holes),{depth,bevelEnabled:false,curveSegments:8}));
+  const extX=(k,pts,L,holes)=>cache('X'+k+'_'+L,()=>new THREE.ExtrudeGeometry(shapeOf(pts,holes),{depth:L,bevelEnabled:false}).rotateY(Math.PI/2));
+  const gBox=(w,h,d)=>cache(`b${w}_${h}_${d}`,()=>new THREE.BoxGeometry(w,h,d));
+  const gCyl=(r,h,s)=>cache(`c${r}_${h}_${s}`,()=>new THREE.CylinderGeometry(r,r,h,s));
+  const hexP=af=>{const r=af/Math.sqrt(3),p=[];for(let i=0;i<6;i++){const t=i*Math.PI/3;p.push([r*Math.cos(t),r*Math.sin(t)]);}return p;};
+  const gNut=(af,h,hole)=>cache(`n${af}_${h}_${hole}`,()=>{const g=new THREE.ExtrudeGeometry(shapeOf(hexP(af),hole?[circ(0,0,hole,16)]:[]),{depth:Math.max(.2,h-1),bevelEnabled:true,bevelThickness:.5,bevelSize:.45,bevelSegments:1,curveSegments:6});g.translate(0,0,-Math.max(.2,h-1)/2);g.rotateX(-Math.PI/2);return g;});
+  const gWasher=(od,id,t)=>cache(`w${od}_${id}_${t}`,()=>new THREE.ExtrudeGeometry(shapeOf(circ(0,0,od/2,24),[circ(0,0,id/2,16)]),{depth:t,bevelEnabled:false}).rotateX(-Math.PI/2));
+  const gThread=(r,L)=>cache(`t${r}_${L.toFixed(1)}`,()=>{const g=new THREE.CylinderGeometry(r,r,L,16,1);const uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setY(i,uv.getY(i)*L/6);return g;});
+  const gBlock=()=>cache('blk',()=>{const g=new THREE.ExtrudeGeometry(shapeOf(rect(-148,-148,148,148)),{depth:56,bevelEnabled:true,bevelThickness:2,bevelSize:2,bevelSegments:1});g.rotateX(-Math.PI/2);g.translate(0,2,0);return g;});
+  const stadium=(l,w)=>new THREE.ShapeGeometry(shapeOf(stad(0,0,l,w)));
+  const G={hole:new THREE.CircleGeometry(5.25,14),slot:stadium(30,13.5),slotT:stadium(25,7),ins:new THREE.CircleGeometry(9,16)};
+  const chPts=t=>{const w=41,h=41,s=22,d=9;return[[-w/2,0],[w/2,0],[w/2,h],[s/2,h],[s/2,h-d],[s/2+t,h-d],[s/2+t,h-t],[w/2-t,h-t],[w/2-t,t],[-w/2+t,t],[-w/2+t,h-t],[-s/2-t,h-t],[-s/2-t,h-d],[-s/2,h-d],[-s/2,h],[-w/2,h]];};
+  const SLV=[[-22.75,0],[22.75,0],[22.75,35],[20.75,35],[20.75,2],[-20.75,2],[-20.75,35],[-22.75,35]];
+  const mesh=(g,m)=>new THREE.Mesh(g,m);
+  const boxAt=(w,h,d,m,x,y,z)=>{const o=mesh(gBox(w,h,d),m);o.position.set(x,y,z);return o;};
+  function place(o,p,ex,ey){const a=ex.clone().normalize(),b=ey.clone().normalize(),c=new THREE.Vector3().crossVectors(a,b);o.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(a,b,c));o.position.copy(p);return o;}
+
+  /* parts */
+  function channel(L,t,a,m){
+    const g=new THREE.Group();g.add(mesh(extX('ch'+t,chPts(t),L),m||MT.zam));
+    const xs=[];for(let x=a;x<=L-10;x+=100)xs.push(x);
+    const o=new THREE.Object3D();
+    if(xs.length){const im=new THREE.InstancedMesh(G.hole,MT.hole,xs.length*2);let i=0;xs.forEach(x=>[1,-1].forEach(s=>{o.position.set(x,20.5,s*20.8);o.rotation.set(0,s>0?0:Math.PI,0);o.updateMatrix();im.setMatrixAt(i++,o.matrix);}));im.frustumCulled=false;g.add(im);}
+    const ss=[];for(let x=25;x<=L-15;x+=50)ss.push(x);
+    if(ss.length){const im=new THREE.InstancedMesh(G.slot,MT.hole,ss.length*2);let i=0;ss.forEach(x=>{o.position.set(x,t+.3,0);o.rotation.set(-Math.PI/2,0,0);o.updateMatrix();im.setMatrixAt(i++,o.matrix);o.position.set(x,-.3,0);o.rotation.set(Math.PI/2,0,0);o.updateMatrix();im.setMatrixAt(i++,o.matrix);});im.frustumCulled=false;g.add(im);}
+    return g;
+  }
+  function boltAt(p,dir,len,d,o){
+    o=o||{};const g=new THREE.Group(),af=d<=8?13:d>=12?19:17,m=o.a2?MT.a2:MT.bolt;
+    const sh=mesh(gThread(d/2,len),o.a2?MT.thrA:MT.thrR);sh.position.y=len/2;g.add(sh);
+    if(o.socket){const hd=mesh(gCyl(d*.8,d,20),m);hd.position.y=-d/2;g.add(hd);const sk=mesh(gNut(d*.5,1.2,0),MT.hole);sk.position.y=-d-.1;g.add(sk);}
+    else{const hd=mesh(gNut(af,.7*d,0),m);hd.position.y=-.35*d;g.add(hd);}
+    if(o.washer)g.add(mesh(gWasher(o.washer,d+.6,2),m));
+    if(o.nut!==0){const at=o.nutAt||len-.4*d-1;if(o.washer2){const w=mesh(gWasher(o.washer2,d+.6,2),m);w.position.y=at-.4*d-2;g.add(w);}const n=mesh(gNut(af,.8*d,d/2),m);n.position.y=at;g.add(n);}
+    g.quaternion.setFromUnitVectors(UP,dir.clone().normalize());g.position.copy(p);return g;
+  }
+  function block(x,z,withMat){const g=new THREE.Group(),y0=withMat?3:0;if(withMat)g.add(boxAt(320,3,320,MT.rub,0,1.5,0));const b=mesh(gBlock(),MT.conc);b.position.y=y0;g.add(b);const ins=mesh(G.ins,MT.hole);ins.rotation.x=-Math.PI/2;ins.position.y=y0+60.3;g.add(ins);g.position.set(x,0,z);return g;}
+  const FR=[[0,0],[35,0],[35,2],[13.5,2],[13.5,26],[2,26],[2,30.5],[8,30.5],[8,33],[0,33]],FRH=[[2,4],[11.5,4],[11.5,24],[2,24]];
+  function modFrag(L1,L2,side){
+    const g=new THREE.Group();
+    g.add(mesh(extX('frL',FR.map(p=>[-p[0],p[1]]),L1,[FRH.map(p=>[-p[0],p[1]])]),MT.frame));
+    if(side){const f=mesh(ext('frS'+L2,FR,[FRH],L2),MT.frame);g.add(f);}
+    const x0=side?2:0;g.add(boxAt(L1-x0,3.2,L2-2,MT.gl,(L1+x0)/2,28.1,(L2+2)/2));
+    return g;
+  }
+  function moduleAt(c,ex,ey){return place(mesh(cache('mod',()=>new THREE.BoxGeometry(2384,33,1303)),[MT.frame,MT.frame,MT.glass,MT.back,MT.frame,MT.frame]),c,ex,ey);}
+  const MC=h=>[[-9,h-14],[9,h-14],[9,h],[22,h],[22,h+6],[19,h+9],[-19,h+9],[-22,h+6],[-22,h],[-9,h]];
+  function midClamp(h,shank){const g=new THREE.Group();const b=mesh(extX('mc'+h,MC(h),50),MT.alu);b.position.x=-25;g.add(b);const hd=mesh(gCyl(6.5,8,20),MT.a2);hd.position.y=h+13;g.add(hd);const sk=mesh(gNut(6,1.2,0),MT.hole);sk.position.y=h+17.1;g.add(sk);if(shank){const s=mesh(gThread(4,h+26),MT.thrA);s.position.y=(h+9-17)/2;g.add(s);}return g;}
+  const EC=h=>[[-26,0],[-8,0],[-8,h],[10,h],[10,h+4],[-12,h+4],[-12,4],[-26,4]].map(p=>[-p[0],p[1]]);
+  function endClamp(len,h){const g=new THREE.Group();const b=mesh(extX('ec'+h,EC(h),len),MT.alu);b.position.x=-len/2;g.add(b);const hd=mesh(gNut(13,5,0),MT.a2);hd.position.set(0,6.5,-19);g.add(hd);return g;}
+  function springNut(t){const g=new THREE.Group();g.add(boxAt(20,8,35,MT.zam,0,28,0));const L=24-t;const sp=mesh(gThread(4.5,L),MT.thrR);sp.position.y=t+L/2;g.add(sp);return g;}
+  function sleeve(lh){
+    const g=new THREE.Group();const s=mesh(extX('sl',SLV,200),MT.hdg);s.position.set(-100,-2,0);g.add(s);
+    const n=mesh(gNut(17,50,5),MT.hdg);n.quaternion.setFromUnitVectors(UP,Zv);n.position.set(0,-10.5,0);g.add(n);
+    g.add(boxAt(2.5,2.5,46,MT.weld,6.2,-2.9,0),boxAt(2.5,2.5,46,MT.weld,-6.2,-2.9,0));
+    if(lh){const b=mesh(gNut(17.8,12,0),MT.red);b.quaternion.copy(n.quaternion);b.position.copy(n.position);g.add(b);g.add(boxAt(60,12,.8,MT.red,55,12,23.2));}
+    return g;
+  }
+  function sleeveBolt(p){const b=boltAt(p,Zv,60,10,{washer:20,washer2:20,nutAt:53.5});const tube=mesh(gCyl(7,38,16),MT.zam);tube.position.y=24.75;b.add(tube);return b;}
+  function rodB2(Ca,Cb,lhA){
+    const c=Cb.clone().sub(Ca).normalize(),A=Ca.clone().addScaledVector(c,12),B=Cb.clone().addScaledVector(c,-12),L=A.distanceTo(B),g=new THREE.Group();
+    const seg=(p0,len,geo,m)=>{const q=mesh(geo,m);q.quaternion.setFromUnitVectors(UP,c);q.position.copy(p0).addScaledVector(c,len/2);g.add(q);};
+    seg(A,100,gThread(5,100),lhA?MT.thrL:MT.thrR);seg(A.clone().addScaledVector(c,100),L-200,gCyl(5,L-200,12),MT.rod);seg(B.clone().addScaledVector(c,-100),100,gThread(5,100),lhA?MT.thrR:MT.thrL);
+    const wn=mesh(gNut(17,8,0),MT.rod);wn.quaternion.setFromUnitVectors(UP,c);wn.position.copy(A).lerp(B,.5);g.add(wn);
+    const band=mesh(gCyl(5.5,20,12),MT.red);band.quaternion.setFromUnitVectors(UP,c);band.position.copy(lhA?A.clone().addScaledVector(c,60):B.clone().addScaledVector(c,-60));g.add(band);
+    return g;
+  }
+  function lockNuts(Ca,Cb,lhA){const c=Cb.clone().sub(Ca).normalize(),g=new THREE.Group();const ln=(p,m)=>{const q=mesh(gNut(17,8,5),m);q.quaternion.setFromUnitVectors(UP,c);q.position.copy(p);g.add(q);};ln(Ca.clone().addScaledVector(c,30),lhA?MT.red:MT.bolt);ln(Cb.clone().addScaledVector(c,-30),lhA?MT.bolt:MT.red);return g;}
+  function angleA(s){
+    const g=new THREE.Group();
+    const l1=mesh(ext('a160',rect(0,-18.5,160,18.5),[circ(48,0,5.5),circ(148,0,5.5)],8),MT.hdg);l1.position.set(2,0,20.5);g.add(l1);
+    const l2=mesh(ext('a150',rect(0,-18.5,150,18.5),[circ(39.5,0,5.5),circ(139.5,0,5.5)],8),MT.hdg);l2.rotation.y=-Math.PI/2;l2.position.set(10,0,20.5);g.add(l2);
+    g.position.y=83.5;if(s<0)g.rotation.x=Math.PI;return g;
+  }
+  function bracketBR(xr,y){
+    const g=new THREE.Group();
+    const pl=mesh(ext('br180',rect(0,-40,180,40),[stad(139.5,0,53,13)],5),MT.hdg);pl.rotation.y=-Math.PI/2;pl.position.set(xr-20.5,y,0);g.add(pl);
+    const lg=mesh(ext('br60',rect(0,-40,60,40),[circ(32.5,0,5.5)],5),MT.hdg);lg.position.set(xr-25.5,y,0);g.add(lg);
+    return g;
+  }
+  const lugPts=()=>{const p=[[-25,0],[25,0]];for(let i=0;i<=8;i++){const t=i/8*Math.PI/2;p.push([7+18*Math.cos(t),35+18*Math.sin(t)]);}for(let i=0;i<=8;i++){const t=Math.PI/2+i/8*Math.PI/2;p.push([-7+18*Math.cos(t),35+18*Math.sin(t)]);}return p;};
+  function uBracket(web){
+    const g=new THREE.Group();
+    const w=mesh(ext('uw'+web,rect(-web/2,-25,web/2,25),[circ(0,0,5.25),circ(-12,-14,3,10),circ(12,-14,3,10),circ(-12,14,3,10),circ(12,14,3,10)],3),MT.ss);w.rotation.x=-Math.PI/2;g.add(w);
+    [22,-25].forEach(z=>{const l=mesh(ext('lug',lugPts(),[circ(0,35,5.25)],3),MT.ss);l.position.z=z;g.add(l);});
+    return g;
+  }
+  function tongue(){return mesh(ext('tg',rect(0,-20.5,70,20.5),[circ(30,0,5.5)],5),MT.zam);}
+  const MR=[[-30,0],[30,0],[30,3],[13,3],[13,37],[5,37],[5,31],[-5,31],[-5,37],[-13,37],[-13,3],[-30,3]];
+  const ground=m=>{const o=mesh(new THREE.PlaneGeometry(60000,60000),m||MT.roof);o.rotation.x=-Math.PI/2;o.position.y=-.5;return o;};
+  const wall=(x0,x1,H)=>boxAt(x1-x0,H,250,MT.wall,(x0+x1)/2,H/2,-125);
+
+  let envs=[],dims=[];
+  function add(o,st,label,dir,dist,cls){
+    o.userData.step=st;o.userData.label=label;o.userData.cls=cls||'';o.userData.base=o.position.clone();
+    o.userData.dir=(dir||UP).clone().normalize().multiplyScalar(dist||300);
+    o.traverse(m=>{if(m.isMesh&&!m.isInstancedMesh){if(!m.geometry.boundingSphere)m.geometry.computeBoundingSphere();m.castShadow=m.geometry.boundingSphere.radius>70;m.userData.cs=m.castShadow;m.receiveShadow=true;}});
+    root.add(o);parts.push(o);return o;
+  }
+  function env(o){o.traverse(m=>{if(m.isMesh)m.receiveShadow=true;});root.add(o);envs.push(o);}
+  const dimMat=new THREE.LineBasicMaterial({color:0x1f4fff});
+  function dim(a,b,off,txt,st){
+    const n=off.clone().normalize(),a2=a.clone().add(off),b2=b.clone().add(off),u=b2.clone().sub(a2).normalize(),tk=n.clone().sub(u).normalize().multiplyScalar(7),e=n.clone().multiplyScalar(8);
+    const ls=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints([a,a2.clone().add(e),b,b2.clone().add(e),a2,b2,a2.clone().sub(tk),a2.clone().add(tk),b2.clone().sub(tk),b2.clone().add(tk)]),dimMat);
+    root.add(ls);dims.push({obj:ls,mid:a2.clone().lerp(b2,.5),txt,st});
+  }
+
+  /* ----- builders ----- */
+  const B={};
+  B.roof=()=>{
+    const PR=[[-5920,1480],[-2830,770],[0,0],[570,10],[3380,720],[6490,1450],[9320,2040],[12390,2250],[15400,2040],[18510,1410],[21470,700],[24380,60],[24690,160]];
+    const top=PR.map(p=>[-p[0],p[1]]),poly=top.concat(top.slice().reverse().map(p=>[p[0],p[1]-300]));
+    const slab=mesh(new THREE.ExtrudeGeometry(shapeOf(poly),{depth:7800,bevelEnabled:false}).rotateY(Math.PI/2),MT.roof);slab.position.x=-1600;env(slab);
+    const F=PR.slice(3,12),SG=[];let LT=0;
+    for(let i=0;i<F.length-1;i++){const dz=F[i+1][0]-F[i][0],dy=F[i+1][1]-F[i][1],l=Math.hypot(dz,dy);SG.push({z:F[i][0],y:F[i][1],tz:dz/l,ty:dy/l,s0:LT,l});LT+=l;}
+    const at=s=>{let g=SG[SG.length-1];for(const q of SG){if(s<=q.s0+q.l){g=q;break;}}const u=s-g.s0;return{Q:V(0,g.y+g.ty*u,g.z+g.tz*u),n:V(0,g.tz,-g.ty),t:V(0,g.ty,g.tz)};};
+    const NC=17,PITCH=1323,M0=(LT-NC*PITCH)/2,NR=NC+1,RF=[];
+    for(let i=0;i<NR;i++)RF.push(at(M0+i*PITCH));
+    const inFr=(f,o)=>{const g=new THREE.Group();g.add(o);g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X.clone(),f.n.clone(),f.t.clone()));g.position.copy(f.Q);return g;};
+    const inF=(i,o)=>inFr(RF[i],o);
+    const BX=[625,1825,3025,4225],SX=[2400,4800],XM=[-6.5,2397.5];
+    RF.forEach((f,i)=>BX.forEach(x=>add(inF(i,block(x,0,1)),0,['блок','block'],f.n,420)));
+    for(let k=0;k<NC;k++){const f=at(M0+(k+.5)*PITCH);add(inFr(f,block(-18.5,0,0)),0,['блок без мата','block, no mat'],f.n,420);}
+    RF.forEach((f,i)=>{
+      add(inF(i,place(channel(4800,1.5,50),V(0,63,0),X,UP)),1,'P-01',f.n,320);
+      add(inF(i,place(channel(600,1.5,50,MT.ghost),V(4800,63,0),X,UP)),1,['наступна лага','next rail'],f.n,320);
+      BX.forEach(x=>add(inF(i,boltAt(V(x,66.5,0),DOWN,20,8,{nut:0,washer:24})),1,'F-12',f.n,520));
+    });
+    SX.forEach(x=>RF.forEach((f,i)=>{
+      const lh=i%2===1,g=sleeve(lh);g.position.set(x,63,0);
+      add(inF(i,g),2,lh?['SL-01L ліва','SL-01L LH']:['SL-01R права','SL-01R RH'],f.n.clone().negate(),260,lh?'lh':'');
+      [-50,50].forEach(dx=>add(inF(i,sleeveBolt(V(x+dx,83.5,-24.75))),2,'F-01',f.t.clone().negate(),220));
+    }));
+    SX.forEach(x=>{for(let i=0;i<NR-1;i++){
+      const Ca=RF[i].Q.clone().addScaledVector(RF[i].n,52.5).setX(x),Cb=RF[i+1].Q.clone().addScaledVector(RF[i+1].n,52.5).setX(x),lhA=i%2===1;
+      const g=rodB2(Ca,Cb,lhA);g.add(lockNuts(Ca,Cb,lhA));add(g,3,'R-01',X,300);
+    }});
+    for(let k=0;k<NC;k++){
+      const B0=RF[k].Q.clone().addScaledVector(RF[k].n,60),B1=RF[k+1].Q.clone().addScaledVector(RF[k+1].n,60),c=B1.clone().sub(B0).normalize(),m=V(0,c.z,-c.y);
+      add(place(channel(1263,1.5,25),B0.clone().addScaledVector(c,30).setX(-18.5),c,m),4,'P-03',V(-1,0,0),380);
+      [[k,1],[k+1,-1]].forEach(([ri,s])=>{
+        add(inF(ri,angleA(s)),4,'A-01',RF[ri].n,260);
+        [50,150].forEach(x=>add(inF(ri,boltAt(V(x,83.5,s*30.5),V(0,0,-s),70,10,{washer:20,washer2:20,nutAt:57})),4,'F-04',RF[ri].t.clone().multiplyScalar(s),180));
+        [60,160].forEach(dz=>add(inF(ri,boltAt(V(12,81,s*dz),V(-1,0,0),60,10,{washer:20,washer2:20,nutAt:57})),4,'F-05',X,180));
+      });
+    }
+    for(let k=0;k<NC;k++){
+      const T0=RF[k].Q.clone().addScaledVector(RF[k].n,104),T1=RF[k+1].Q.clone().addScaledVector(RF[k+1].n,104),c=T1.clone().sub(T0).normalize(),m=V(0,c.z,-c.y),mid=T0.clone().lerp(T1,.5).addScaledVector(m,16.5);
+      XM.forEach(xm=>add(moduleAt(mid.clone().setX(xm+1192),X,m),5,['модуль','module'],m,700));
+      const B0=RF[k].Q.clone().addScaledVector(RF[k].n,60);
+      [.25,.75].forEach(fr=>add(place(endClamp(40,36),B0.clone().addScaledVector(c,10+1303*fr).addScaledVector(m,41).setX(-6.5),c.clone().negate(),m),5,'C-02',m,220));
+    }
+    RF.forEach((f,i)=>XM.forEach(xm=>[596,1788].forEach(dx=>add(inF(i,place(midClamp(33),V(xm+dx,104,0),X,UP)),5,'C-01',f.n,220))));
+    const near=z=>RF.reduce((b,f,i)=>Math.abs(f.Q.z-z)<Math.abs(RF[b].Q.z-z)?i:b,0),fR=RF[near(12390)],fE=RF[near(6600)];
+    NODES[0].close=[[[2400,fR.Q.y+60,fR.Q.z],850,[-1,.32,.06],1],[[90,fE.Q.y+90,fE.Q.z+40],420,[-1,.62,.55],1]];
+  };
+  B.sleeve=()=>{
+    env(ground());
+    const RZ=[0,1323];
+    RZ.forEach(z=>[-625,625].forEach(x=>add(block(x,z,1),0,['блок','block'],UP,420)));
+    RZ.forEach(z=>{add(place(channel(1500,1.5,50),V(-700,63,z),X,UP),0,'P-01',UP,320);[-625,625].forEach(x=>add(boltAt(V(x,66.5,z),DOWN,20,8,{nut:0,washer:24}),0,'F-12',UP,420));});
+    RZ.forEach((z,i)=>{const lh=i===1,g=sleeve(lh);g.position.set(0,63,z);add(g,1,lh?['SL-01L ліва','SL-01L LH']:['SL-01R права','SL-01R RH'],DOWN,240,lh?'lh':'');[-50,50].forEach(dx=>add(sleeveBolt(V(dx,83.5,z-24.75)),1,'F-01',V(0,0,-1),200));});
+    const Ca=V(0,52.5,0),Cb=V(0,52.5,1323);
+    add(rodB2(Ca,Cb,false),2,'R-01',X,320);
+    add(lockNuts(Ca,Cb,false),3,['F-02 / F-03 контргайки','F-02 / F-03 lock nuts'],X,200);
+    dim(V(780,104,0),V(780,104,1323),V(0,150,0),'1323',0);
+    dim(V(-100,61,-22.75),V(100,61,-22.75),V(0,0,-110),'200',1);
+    dim(V(-100,96,-22.75),V(-100,96,22.75),V(0,70,0),'45.5',1);
+    dim(V(-100,61,22.75),V(-100,96,22.75),V(0,0,80),'35',1);
+    dim(V(-50,83.5,-24.75),V(50,83.5,-24.75),V(0,95,0),'100',1);
+    dim(V(0,52.5,1298),V(0,52.5,1348),V(170,0,0),'M10×50',1);
+    dim(V(30,0,1323),V(30,52.5,1323),V(0,0,130),'52.5',1);
+    dim(V(0,52.5,12),V(0,52.5,1311),V(-260,0,0),'1299',2);
+    dim(V(0,52.5,12),V(0,52.5,112),V(110,0,0),['100 права','100 RH'],2);
+    dim(V(0,52.5,1211),V(0,52.5,1311),V(110,0,0),['100 ліва','100 LH'],2);
+  };
+  B.edge=()=>{
+    env(ground());
+    add(block(25,0,1),0,['блок під кінцем лаги','block under rail end'],UP,420);
+    add(block(-18.5,305,0),0,['блок без мата','block, no mat'],UP,420);
+    add(boltAt(V(25,66.5,0),DOWN,20,8,{nut:0,washer:24}),1,'F-12',UP,420);
+    add(place(channel(900,1.5,50),V(0,63,0),X,UP),1,'P-01',UP,300);
+    add(place(channel(870,1.5,25),V(-18.5,60,30),Zv,UP),1,['P-03 (L 1263)','P-03 (L 1263)'],V(-1,0,0),300);
+    add(boltAt(V(-18.5,63.5,305),DOWN,20,8,{nut:0,washer:24}),1,'F-12',UP,420);
+    add(angleA(1),2,'A-01',V(.4,1,.5),220);
+    [50,150].forEach(x=>add(boltAt(V(x,83.5,30.5),V(0,0,-1),70,10,{washer:20,washer2:20,nutAt:57}),2,'F-04',Zv,180));
+    [60,160].forEach(z=>add(boltAt(V(12,81,z),V(-1,0,0),60,10,{washer:20,washer2:20,nutAt:57}),2,'F-05',X,180));
+    add(place(modFrag(900,700,true),V(-6.5,104,10),X,UP),3,['модуль (фрагмент)','module (part)'],UP,500);
+    const sn=springNut(1.5);sn.position.set(596,63,0);add(sn,3,['гайка з пружиною','spring nut'],UP,160);
+    add(place(midClamp(33,1),V(596,104,0),X,UP),3,'C-01',UP,220);
+    const sn2=springNut(1.5);add(place(sn2,V(-18.5,60,336),Zv,UP),3,['гайка з пружиною','spring nut'],UP,160);
+    add(place(endClamp(40,36),V(-6.5,101,336),V(0,0,-1),UP),3,'C-02',UP,220);
+    dim(V(-18.5,101,0),V(-18.5,101,30),V(-90,0,0),'30',1);
+    dim(V(2,102,28.5),V(162,102,28.5),V(0,45,0),'160',2);
+    dim(V(10,102,20.5),V(10,102,170.5),V(0,80,0),'150',2);
+    dim(V(162,65,28.5),V(162,102,28.5),V(45,0,0),'37',2);
+    dim(V(10,65,28.5),V(50,65,28.5),V(0,-30,0),'40*',2);
+    dim(V(50,65,28.5),V(150,65,28.5),V(0,-30,0),'100*',2);
+    dim(V(-18.5,138,690),V(-6.5,138,690),V(0,40,0),'12',3);
+    dim(V(-6.5,138,640),V(2,138,640),V(0,75,0),'8.5',3);
+  };
+  B.channel=()=>{
+    env(ground());
+    const Y0=150;
+    add(place(channel(600,1.5,50),V(0,Y0,0),X,UP),0,'P-01…P-14',UP,200);
+    const sn=springNut(1.5);sn.position.set(300,Y0,0);add(sn,1,['N-01 гайка з пружиною','N-01 spring nut'],UP,140);
+    add(place(channel(300,1.5,50),V(0,Y0+41,-260),X,DOWN),0,['P-01 спинкою догори','P-01 back up'],UP,200);
+    const fr=new THREE.Group();fr.add(place(modFrag(360,150,false),V(120,Y0+41,10),X,UP));fr.add(place(modFrag(360,150,false),V(480,Y0+41,-10),V(-1,0,0),UP));
+    add(fr,2,['рами модулів','module frames'],UP,240);
+    add(place(midClamp(33,1),V(300,Y0+41,0),X,UP),3,'C-01',UP,200);
+    dim(V(0,Y0,-20.5),V(0,Y0,20.5),V(0,-38,0),'41',0);
+    dim(V(0,Y0,20.5),V(0,Y0+41,20.5),V(0,0,38),'41',0);
+    dim(V(0,Y0+41,-11),V(0,Y0+41,11),V(0,32,0),'22',0);
+    dim(V(0,Y0+41,-20.5),V(0,Y0+32,-20.5),V(0,0,-30),'9',0);
+    dim(V(0,Y0+20.5,20.8),V(50,Y0+20.5,20.8),V(0,0,55),'50',0);
+    dim(V(50,Y0+20.5,20.8),V(150,Y0+20.5,20.8),V(0,0,55),['Ø10,5 крок 100','Ø10.5 pitch 100'],0);
+    dim(V(25,Y0+41.3,-260),V(75,Y0+41.3,-260),V(0,0,-60),['проріз 13,5×30, крок 50','slot 13.5×30, pitch 50'],0);
+    dim(V(240,Y0+74,-10),V(240,Y0+74,10),V(0,45,0),'20',2);
+  };
+  B.facade=()=>{
+    env(ground(MT.pave));env(wall(-600,5400,2700));
+    const XR=[540,1844,2944,4248],YC=1151.5;
+    XR.forEach(x=>[-450,450].forEach(dy=>{
+      const y=YC+dy;add(bracketBR(x,y),0,'BR-01',Zv,260);
+      add(boltAt(V(x+7,y,7),V(0,0,-1),80,10,{washer:20,nut:0}),0,['анкер M10','anchor M10'],Zv,380);
+    }));
+    XR.forEach(x=>{
+      add(place(channel(1400,2,50),V(x,YC-700,119),UP,Zv),1,'P-11',Zv,320);
+      [-450,450].forEach(dy=>add(boltAt(V(x-27.5,YC+dy,139.5),X,60,10,{washer:30,washer2:30,nutAt:54}),1,'F-06',V(-1,0,0),200));
+    });
+    [0,2404].forEach(x0=>add(moduleAt(V(x0+1192,YC,176.5),X,Zv),2,['модуль','module'],Zv,650));
+    XR.forEach(x=>{add(place(endClamp(80,33),V(x,YC+651.5,160),X,Zv),2,'C-03',Zv,240);add(place(endClamp(80,33),V(x,YC-651.5,160),V(-1,0,0),Zv),2,'C-03',Zv,240);});
+    [540,2944].forEach(x=>{
+      const g=new THREE.Group(),p0=V(x,YC-690,175);
+      const eye=mesh(new THREE.TorusGeometry(9,2.4,8,20),MT.a2);eye.position.copy(p0);eye.rotation.y=Math.PI/2;g.add(eye);
+      const pts=[p0.clone().add(V(0,-6,0)),p0.clone().add(V(40,-12,22)),V(x+110,YC-664,205),V(x+150,YC-640,186),V(x+120,YC-668,170),p0.clone().add(V(14,4,6))];
+      g.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),48,1.6,6,false),MT.pvc));
+      add(g,3,['трос безпеки F-16…F-19','safety rope F-16…F-19'],Zv,200);
+    });
+  };
+  B.bracket=()=>{
+    env(ground(MT.pave));env(boxAt(900,1000,250,MT.wall,0,500,-125));
+    add(bracketBR(0,500),0,'BR-01',Zv,250);
+    add(boltAt(V(7,500,7),V(0,0,-1),80,10,{washer:20,nut:0}),0,['анкер M10','anchor M10'],Zv,300);
+    add(place(channel(600,2,50),V(0,150,119),UP,Zv),1,'P-11',Zv,260);
+    add(boltAt(V(-27.5,500,139.5),X,60,10,{washer:30,washer2:30,nutAt:54}),1,'F-06',V(-1,0,0),200);
+    add(place(modFrag(600,550,false),V(-300,700,160),X,Zv),2,['модуль (фрагмент)','module (part)'],Zv,400);
+    add(place(springNut(2),V(0,719,119),UP,Zv),2,['гайка з пружиною','spring nut'],Zv,160);
+    add(place(endClamp(80,33),V(0,700,160),X,Zv),2,'C-03',Zv,220);
+    dim(V(-25.5,540,0),V(-25.5,540,180),V(0,60,0),'180',0);
+    dim(V(-25.5,460,5),V(34.5,460,5),V(0,-60,0),'60',0);
+    dim(V(-25.5,460,180),V(-25.5,540,180),V(0,0,40),'80',0);
+    dim(V(-25.5,500,0),V(-25.5,500,139.5),V(-75,0,0),'139.5',0);
+    dim(V(-25.5,500,113),V(-25.5,500,166),V(-40,0,0),['паз 13×53, ±20','slot 13×53, ±20'],0);
+    dim(V(20.5,760,0),V(20.5,760,119),V(0,60,0),'119',1);
+    dim(V(300,640,0),V(300,640,160),V(70,0,0),'160',2);
+  };
+  B.canopy=()=>{
+    env(ground(MT.pave));env(wall(-400,5200,3600));
+    const PT=2800,PB=PT-900,a=25*D2R,d=V(0,-Math.sin(a),Math.cos(a)),u=V(0,Math.cos(a),Math.sin(a)),AX=[400,1984,2804,4388];
+    const plate=(x,y,H)=>{const g=new THREE.Group();const p=mesh(ext('pl'+H,rect(-60,-H/2,60,H/2),[circ(0,H/2-32,7),circ(0,-H/2+32,7)],12),MT.hdg);p.position.set(x,y,0);g.add(p);[-1,1].forEach(sg=>{const c=mesh(ext('ck',rect(0,-35,70,35),[circ(48,0,5.5)],6),MT.hdg);c.rotation.y=-Math.PI/2;c.position.set(sg>0?x+9:x-3,y,12);g.add(c);g.add(boltAt(V(x,y+sg*(H/2-32),14),V(0,0,-1),90,12,{washer:24,nut:0}));});return g;};
+    AX.forEach(x=>{add(plate(x,PT,220),0,'PL-01',Zv,320);add(plate(x,PB,160),0,'PL-02',Zv,320);});
+    AX.forEach(x=>{
+      const P=V(x,PT,60),E=P.clone().addScaledVector(d,-30),g=new THREE.Group();
+      g.add(place(channel(1340,2.5,50),E.clone().addScaledVector(d,70).addScaledVector(u,-20.5),d,u));
+      g.add(place(tongue(),E.clone().add(V(2.5,0,0)),d,u));
+      add(g,1,'K-01',Zv,320);
+      add(boltAt(V(x-37,PT,60),X,70,10,{washer:20,washer2:20,nutAt:61}),1,'F-04',V(-1,0,0),200);
+    });
+    AX.forEach(x=>{
+      const Bp=V(x,PB,60),J=V(x+23,PT,60).addScaledVector(d,1026),e=J.clone().sub(Bp).normalize(),w=new THREE.Vector3().crossVectors(X,e).normalize(),S=Bp.clone().addScaledVector(e,-30),Tt=J.clone().addScaledVector(e,30),g=new THREE.Group();
+      g.add(place(channel(960,2.5,50),S.clone().addScaledVector(e,70).addScaledVector(w,-20.5),e,w));
+      g.add(place(tongue(),S.clone().add(V(2.5,0,0)),e,w));
+      g.add(place(tongue(),Tt.clone().add(V(2.5,0,0)),e.clone().negate(),w.clone().negate()));
+      add(g,2,'K-02',Zv,320);
+      add(boltAt(V(x-37,PB,60),X,70,10,{washer:20,washer2:20,nutAt:61}),2,'F-04',V(-1,0,0),200);
+      add(boltAt(J.clone().add(V(30,0,0)),V(-1,0,0),70,10,{washer:20,washer2:20,nutAt:61}),2,'F-04',X,200);
+    });
+    [0,2404].forEach(x0=>{
+      add(moduleAt(V(x0+1192,PT,60).addScaledVector(d,751.5).addScaledVector(u,37),X,u),3,['модуль','module'],u,650);
+      [x0+400,x0+1984].forEach(x=>{
+        const base=s=>V(x,PT,60).addScaledVector(d,s).addScaledVector(u,20.5);
+        add(place(endClamp(80,33),base(100),X,u),3,'C-03',u,220);
+        add(place(endClamp(80,33),base(1403),V(-1,0,0),u),3,'C-03',u,220);
+      });
+    });
+  };
+  B.domik=()=>{
+    env(ground());
+    const th=Math.atan2(370.8,1350),c=Math.cos(th),s=Math.sin(th),ds=V(c,s,0),us=V(-s,c,0),dn=V(-c,s,0),un=V(s,c,0),HY=83.5,BX=[225,1175,1575,2525];
+    [0,1400].forEach(z=>{
+      BX.forEach(x=>add(block(x,z,1),0,['блок','block'],UP,420));
+      add(place(channel(2750,1.5,25),V(0,63,z),X,UP),1,'P-04',UP,320);
+      BX.forEach(x=>add(boltAt(V(x,66.5,z),DOWN,20,8,{nut:0,washer:24}),1,'F-12',UP,520));
+      const Hs=V(25,HY,z),Hn=V(2725,HY,z);
+      add(place(channel(1450,1.5,25),Hs.clone().addScaledVector(ds,-25).addScaledVector(us,-20.5).add(V(0,0,41)),ds,us),2,'P-05',V(-.3,1,.6),320);
+      add(place(channel(1450,1.5,25),Hn.clone().addScaledVector(dn,-25).addScaledVector(un,-20.5).add(V(0,0,-41)),dn,un),2,'P-05',V(.3,1,-.6),320);
+      add(boltAt(V(25,HY,z-22.5),Zv,100,10,{washer:20,washer2:20,nutAt:91}),2,'F-10',V(0,0,-1),200);
+      add(boltAt(V(2725,HY,z+22.5),V(0,0,-1),100,10,{washer:20,washer2:20,nutAt:91}),2,'F-10',Zv,200);
+      const ub=uBracket(50);ub.position.set(1375,104,z);add(ub,3,'U-01',UP,200);
+      add(place(channel(365,1.5,25),V(1354.5,114,z),UP,X),3,'P-06',UP,260);
+      add(boltAt(V(1375,139,z-28),Zv,65,10,{washer:20,washer2:20,nutAt:58}),3,'F-09',V(0,0,-1),160);
+      add(boltAt(V(1375,110,z),DOWN,60,10,{washer:20,washer2:20,nutAt:54}),3,'F-07',UP,160);
+      add(boltAt(V(1375,HY+370.8,z-72),Zv,140,10,{washer:20,washer2:20,nutAt:131}),3,'F-11',V(0,0,-1),220);
+    });
+    add(moduleAt(V(25,HY,741).addScaledVector(ds,700).addScaledVector(us,37),Zv,us),4,['модуль','module'],us,650);
+    add(moduleAt(V(2725,HY,659).addScaledVector(dn,700).addScaledVector(un,37),Zv,un),4,['модуль','module'],un,650);
+    [41,1441].forEach(z=>{const b=t=>V(25,HY,z).addScaledVector(ds,t).addScaledVector(us,20.5);add(place(endClamp(40,33),b(48.5),V(0,0,-1),us),4,'C-06',us,200);add(place(endClamp(40,33),b(1351.5),Zv,us),4,'C-06',us,200);});
+    [-41,1359].forEach(z=>{const b=t=>V(2725,HY,z).addScaledVector(dn,t).addScaledVector(un,20.5);add(place(endClamp(40,33),b(48.5),Zv,un),4,'C-06',un,200);add(place(endClamp(40,33),b(1351.5),V(0,0,-1),un),4,'C-06',un,200);});
+  };
+  B.triangle=()=>{
+    env(ground());
+    const a=15*D2R,d=V(Math.cos(a),Math.sin(a),0),u=V(-Math.sin(a),Math.cos(a),0),HY=83.5;
+    [0,1400].forEach(z=>{
+      [25,1525].forEach(x=>add(block(x,z,1),0,['блок','block'],UP,420));
+      add(place(channel(1550,1.5,25),V(0,63,z),X,UP),0,'P-07',UP,320);
+      [25,1525].forEach(x=>add(boltAt(V(x,66.5,z),DOWN,20,8,{nut:0,washer:24}),0,'F-12',UP,520));
+      const H=V(125,HY,z);
+      add(place(uBracket(60),H.clone().addScaledVector(u,35),d,u.clone().negate()),1,'U-02',V(-.2,1,0),220);
+      add(place(channel(1419,1.5,25),H.clone().addScaledVector(u,35).addScaledVector(d,-48),d,u),1,'P-08',V(-.2,1,0),320);
+      add(boltAt(V(125,HY,z-32),Zv,65,10,{washer:20,washer2:20,nutAt:58}),1,'F-09',V(0,0,-1),180);
+      add(boltAt(H.clone().addScaledVector(u,39.5),u.clone().negate(),20,10,{washer:20,nut:0}),1,'F-08',u,180);
+      add(place(channel(448,1.5,25),V(1425,63,z+20.5),UP,Zv),2,'P-09',Zv,260);
+      const t=(1300+55.5*Math.sin(a))/Math.cos(a),by=HY+55.5*Math.cos(a)+t*Math.sin(a);
+      add(boltAt(V(1425,HY,z+24),V(0,0,-1),60,10,{washer:20,washer2:20,nutAt:54}),2,'F-07',Zv,180);
+      add(boltAt(V(1425,by,z+24),V(0,0,-1),60,10,{washer:20,washer2:20,nutAt:54}),2,'F-07',Zv,180);
+    });
+    add(moduleAt(V(125,HY,700).addScaledVector(u,92.5).addScaledVector(d,661.5),Zv,u),3,['модуль','module'],u,650);
+    [0,1400].forEach(z=>{const b=t=>V(125,HY,z).addScaledVector(d,t).addScaledVector(u,76);add(place(endClamp(40,33),b(10),V(0,0,-1),u),3,'C-06',u,200);add(place(endClamp(40,33),b(1313),Zv,u),3,'C-06',u,200);});
+  };
+  B.warehouse=()=>{
+    env(ground());
+    const top=[[-1900,0]];for(let k=-7;k<=7;k++){const zc=k*250;top.push([zc-45,0],[zc-20,40],[zc+20,40],[zc+45,0]);}top.push([1900,0]);
+    const pts=top.concat(top.slice().reverse().map(p=>[p[0],p[1]-1.5]));
+    const sh=mesh(new THREE.ExtrudeGeometry(shapeOf(pts),{depth:3800,bevelEnabled:false}).rotateY(Math.PI/2),MT.sheet);sh.position.set(-1900,0,0);env(sh);
+    const XR=[-1313,0,1313],ZR=[-500,500];
+    XR.forEach(x=>ZR.forEach(z=>{
+      const g=new THREE.Group();g.add(boxAt(380,3,40,MT.epdm,0,41.5,0));const r=mesh(extX('mr',MR,380),MT.alu);r.position.set(-190,43,0);g.add(r);
+      [-150,0,150].forEach(dx=>[-21.5,21.5].forEach(dz=>{const h=mesh(gNut(8,3.5,0),MT.a2);h.position.set(dx,47.8,dz);g.add(h);const w=mesh(gWasher(14,5,1.5),MT.epdm);w.position.set(dx,46,dz);g.add(w);}));
+      g.position.set(x,0,z);add(g,0,'M-01',UP,300);
+      add(boxAt(24,1.2,24,MT.ss,x,80.6,z),1,'G-01',UP,160);
+    }));
+    [-661.5,661.5].forEach(x=>add(moduleAt(V(x,97.7,0),Zv,UP),2,['модуль','module'],UP,600));
+    ZR.forEach(z=>{
+      add(place(midClamp(33),V(0,81.2,z),Zv,UP),3,'C-05',UP,200);
+      add(place(endClamp(40,33),V(-1313,81.2,z),V(0,0,-1),UP),3,'C-06',UP,200);
+      add(place(endClamp(40,33),V(1313,81.2,z),Zv,UP),3,'C-06',UP,200);
+    });
+  };
+  B.trays=()=>{
+    env(ground());
+    const XS=[0,1500];
+    XS.forEach(x=>{
+      add(block(x,0,1),0,['блок','block'],UP,420);
+      add(place(channel(200,2.5,50),V(x,63,-75),Zv,UP),1,'P-14',UP,260);
+      add(boltAt(V(x,69,0),DOWN,20,8,{nut:0,washer:24}),1,'F-12',UP,420);
+    });
+    const g=new THREE.Group();g.add(boxAt(3000,1,100,MT.tray,750,104.5,25),boxAt(3000,50,1,MT.tray,750,129,-25),boxAt(3000,50,1,MT.tray,750,129,75));
+    const n=58,im=new THREE.InstancedMesh(G.slotT,MT.hole,n*2),o=new THREE.Object3D();
+    for(let i=0;i<n;i++)[5,45].forEach((dz,j)=>{o.position.set(-680+i*50,105.2,dz);o.rotation.set(-Math.PI/2,0,0);o.updateMatrix();im.setMatrixAt(i*2+j,o.matrix);});
+    im.frustumCulled=false;g.add(im);add(g,2,'TR-01',UP,300);
+    XS.forEach(x=>add(boltAt(V(x,108,25),DOWN,20,8,{washer:16,nut:0}),2,'F-13',UP,360));
+    const cv=new THREE.Group();cv.add(boxAt(3000,1.2,104,MT.tray,750,155,25),boxAt(3000,8,1,MT.tray,750,151,-27),boxAt(3000,8,1,MT.tray,750,151,77));
+    add(cv,3,['кришка','cover'],UP,260);
+  };
+
+  /* ----- state, highlight, labels ----- */
+  const hiCache=new Map();
+  const hiMat=m=>{if(Array.isArray(m))return m.map(hiMat);if(!m.isMeshStandardMaterial||m.userData.noHi)return m;let h=hiCache.get(m);if(!h){h=m.clone();h.emissive=new THREE.Color(0x2a5bff);h.emissiveIntensity=.45;hiCache.set(m,h);}return h;};
+  function applyHi(){parts.forEach(p=>{const on=p.userData.step===step;p.traverse(o=>{if(!o.isMesh||o.isInstancedMesh)return;if(o.userData.m0===undefined)o.userData.m0=o.material;o.material=on?hiMat(o.userData.m0):o.userData.m0;});});}
+  function applyDims(){const show=dimChk.checked&&+expEl.value<5;dims.forEach(d=>d.obj.visible=show&&d.st<=step);dirty=true;}
+  build3D=()=>{
+    root.clear();parts=[];envs=[];dims=[];
+    B[NODES[ni].id]();
+    root.updateMatrixWorld(true);
+    parts.forEach(p=>{const b=new THREE.Box3().setFromObject(p);p.userData.lo=b.getCenter(new THREE.Vector3()).sub(p.position);});
+  };
+  setStep3D=anim=>{dirty=true;const now=performance.now();parts.forEach(p=>{p.visible=p.userData.step<=step;p.userData.t0=anim&&!RM&&p.userData.step===step?now:null;});applyHi();applyDims();};
+  const isMod=m=>Array.isArray(m)?m.includes(MT.glass):(m===MT.gl||m===MT.frame);
+  seeSet=on=>{seeChk.checked=on;[MT.glass,MT.frame,MT.back,MT.gl].forEach(m=>{m.transparent=on;m.opacity=on?.13:1;m.depthWrite=!on;m.needsUpdate=true;});root.traverse(m=>{if(m.isMesh&&isMod(m.userData.m0||m.material))m.castShadow=!on&&!!m.userData.cs;});dirty=true;};
+  seeChk.onchange=()=>seeSet(seeChk.checked);
+  let closeIx=0;
+  fit=close=>{
+    dirty=true;const n=NODES[ni];let c,r,dir;
+    const b=new THREE.Box3();parts.forEach(p=>b.expandByObject(p));
+    const bc=b.getCenter(new THREE.Vector3()),br=b.getSize(new THREE.Vector3()).length()/2;
+    if(close&&n.close.length){const cp=n.close[closeIx%n.close.length];closeIx++;c=V(...cp[0]);r=cp[1];dir=V(...cp[2]).normalize();if(cp[3]&&!seeChk.checked)seeSet(true);}
+    else{closeIx=0;c=bc;r=br;dir=V(...n.view).normalize();}
+    const vf=camera.fov*D2R,hf=2*Math.atan(Math.tan(vf/2)*camera.aspect),dist=r/Math.sin(Math.min(vf,hf)/2)*(close?1:(n.id==='roof'?.92:.8));
+    camera.position.copy(c).addScaledVector(dir,dist);controls.target.copy(c);
+    camera.near=Math.max(2,dist/300);camera.far=dist*40;camera.updateProjectionMatrix();controls.update();
+    sun.position.copy(bc).add(V(-.4,1,.5).normalize().multiplyScalar(br*3));sun.target.position.copy(bc);
+    const sc=sun.shadow.camera;sc.left=-br;sc.right=br;sc.top=br;sc.bottom=-br;sc.near=br*.3;sc.far=br*7;sc.updateProjectionMatrix();
+  };
+  $('vAll').onclick=()=>fit(false);
+  $('vClose').onclick=()=>fit(true);
+  const pool=[],tmp=new THREE.Vector3();
+  function labels(){
+    let k=0;const w=view.clientWidth,h=view.clientHeight,boxes=[];
+    const put=(txt,x,y,cls,lw,force)=>{x=Math.min(Math.max(x,lw/2+4),w-lw/2-4);y=Math.max(y,cls==='dm'?12:34);let ok=false;for(let tr=0;tr<4&&!ok;tr++){ok=force||!boxes.some(b=>Math.abs(b[0]-x)<(b[2]+lw)/2&&Math.abs(b[1]-y)<22);if(!ok)y+=23;}if(!ok)return;boxes.push([x,y,lw]);let e=pool[k];if(!e){e=document.createElement('div');labelsEl.appendChild(e);pool[k]=e;}k++;e.textContent=txt;e.className='lb'+(cls?' '+cls:'');e.style.left=x.toFixed(1)+'px';e.style.top=y.toFixed(1)+'px';e.hidden=false;};
+    if(dimChk.checked)for(const d of dims){if(!d.obj.visible)continue;tmp.copy(d.mid).project(camera);if(tmp.z>1||Math.abs(tmp.x)>1.02||Math.abs(tmp.y)>1.02)continue;const txt=typeof d.txt==='string'?NUM(d.txt):T(d.txt);put(txt,(tmp.x+1)/2*w,(1-tmp.y)/2*h,'dm',txt.length*7.4+10,false);}
+    if(lblChk.checked){
+      const all=+expEl.value>25,seen=new Set();
+      for(const p of parts){
+        const ud=p.userData,txt=T(ud.label);if(!p.visible||!(all||ud.step===step)||seen.has(txt))continue;
+        seen.add(txt);tmp.copy(p.position).add(ud.lo).project(camera);
+        if(tmp.z>1||Math.abs(tmp.x)>1.02||Math.abs(tmp.y)>1.02)continue;
+        put(txt,(tmp.x+1)/2*w,(1-tmp.y)/2*h,ud.cls==='lh'?'lh':ud.step===step?'cur':'',txt.length*7.6+14,false);
+      }
+    }
+    for(let i=k;i<pool.length;i++)pool[i].hidden=true;
+  }
+  redraw=()=>{dirty=true;};
+  function size(){const w=view.clientWidth,h=view.clientHeight;if(!w||!h)return;dirty=true;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+  const ro=new ResizeObserver(size);ro.observe(view);size();
+  expEl.addEventListener('input',applyDims);lblChk.addEventListener('change',redraw);dimChk.addEventListener('change',applyDims);
+  function tick(now){
+    requestAnimationFrame(tick);
+    const moved=controls.update();
+    let anim=false;for(const p of parts)if(p.visible&&p.userData.t0!=null){anim=true;break;}
+    if(!(dirty||moved||anim))return;
+    dirty=false;
+    const ex=+expEl.value/100*1.3;
+    for(const p of parts){
+      if(!p.visible)continue;let k=ex;const t0=p.userData.t0;
+      if(t0!=null){const q=Math.min(1,(now-t0)/750);k+=Math.pow(1-q,3);if(q>=1)p.userData.t0=null;}
+      p.position.copy(p.userData.base).addScaledVector(p.userData.dir,k);
+    }
+    renderer.render(scene,camera);labels();
+  }
+  requestAnimationFrame(tick);
+}else{
+  msg.dataset.t='fail';
+}
+
+/* ---------- controls ---------- */
+function setStep(s,anim){const n=NODES[ni];step=Math.max(0,Math.min(n.steps.length-1,s));setStep3D(anim);markSteps();}
+function stopPlay(){if(playing){clearInterval(playing);playing=null;}playB.setAttribute('aria-pressed','false');playB.textContent=T(UI.play);}
+function load(i){
+  stopPlay();ni=i;
+  [...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',String(j===i)));
+  renderText();build3D();step=NODES[i].steps.length-1;seeSet(!!NODES[i].see);fit(false);setStep(step,false);
+  try{if(location.hash.slice(1)!==NODES[i].id)history.replaceState(null,'','#'+NODES[i].id);}catch(e){}
+}
+function setLang(l){lang=l;try{localStorage.setItem('antares-asm-lang',l);}catch(e){}renderStatic();renderTabs();renderText();markSteps();redraw();}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)load(+b.dataset.i);});
+stepsEl.addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;stopPlay();const i=+li.dataset.i;setStep(i,i!==step);});
+prevB.onclick=()=>{stopPlay();setStep(step-1,false);};
+nextB.onclick=()=>{stopPlay();setStep(step+1,true);};
+playB.onclick=()=>{
+  if(playing){stopPlay();return;}
+  setStep(0,true);playB.setAttribute('aria-pressed','true');
+  playing=setInterval(()=>{if(step>=NODES[ni].steps.length-1){stopPlay();return;}setStep(step+1,true);},2000);
+  playB.textContent=T(UI.pause);
+};
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'){stopPlay();setStep(step+1,true);}if(e.key==='ArrowLeft'){stopPlay();setStep(step-1,false);}});
+const fromHash=()=>{const i=NODES.findIndex(n=>n.id===location.hash.slice(1));return i<0?0:i;};
+window.addEventListener('hashchange',()=>{const i=fromHash();if(i!==ni)load(i);});
+ni=fromHash();renderStatic();renderTabs();load(ni);
+}
+</script>
+</body>
+</html>
