@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ГалКат — панелі 730 Вт: попередні висновки</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=PT+Sans+Narrow:wght@400;700&display=swap">
+<style>
+:root{--bg:#eef1f2;--surface:#fff;--ink:#18212a;--muted:#56636e;--line:#d3dade;--accent:#c9630f;--accent-soft:#fbe7d3;--info:#17769e;--info-soft:#dcedf4;
+--f-body:"Golos Text","Segoe UI",Roboto,Arial,sans-serif;--f-draft:"PT Sans Narrow","Arial Narrow",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1418;--surface:#151d23;--ink:#e4eaee;--muted:#93a1ac;--line:#28333b;--accent:#f0903a;--accent-soft:#3a2614;--info:#5cc4ea;--info-soft:#12303d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1418;--surface:#151d23;--ink:#e4eaee;--muted:#93a1ac;--line:#28333b;--accent:#f0903a;--accent-soft:#3a2614;--info:#5cc4ea;--info-soft:#12303d;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--f-body)}
+main{max-width:1100px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:22px}
+h1,h2{font-family:var(--f-draft);line-height:1.15;text-wrap:balance;margin:0} h1{font-size:30px} h2{font-size:22px}
+.m{color:var(--muted)} .badge{justify-self:start;display:inline-block;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:4px}
+section{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px;display:grid;gap:12px;min-width:0}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px} .kpi div{border-left:3px solid var(--accent);padding:2px 10px}
+.kpi b{display:block;font-family:var(--f-draft);font-size:26px;line-height:1.1} .kpi span{font-size:13px;color:var(--muted)}
+.tw{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top} th{color:var(--muted);font-weight:500;font-size:12.5px}
+td:nth-child(2),th:nth-child(2),td:first-child,th:first-child{text-align:left} tfoot td{font-weight:600;border-top:2px solid var(--line)}
+ul{margin:0;padding-left:20px} li{margin:3px 0} img{max-width:100%;height:auto;border-radius:6px;background:#fff}
+a{color:var(--info)} .note{background:var(--info-soft);border-radius:6px;padding:10px 12px}
+</style>
+</head>
+<body>
+<main>
+<div><a href="./">← До 3D-моделі</a></div>
+<header style="display:grid;gap:8px">
+<span class="badge">Попередні висновки · 17.12.2026</span>
+<h1>Панелі 730 Вт на дахах і стінах ГалКату: скільки вміститься і скільки закриють при 5 МВт цілодобово</h1>
+<p class="m" style="margin:0">Площадки 11, 14 і 20, стан «за проєктом». Сонце й тінь кожної поверхні — шар «Поверхні» цієї моделі (типовий рік PVGIS-SARAH3, погодинно). Цифри попередні: розкладки панелей ще немає, несучу здатність не перевірено.</p>
+</header>
+
+<section>
+<h2>Головне</h2>
+<div class="kpi">
+<div><b>7 247</b><span>нових панелей 730 Вт на найкращих поверхнях (5 290 кВт)</span></div>
+<div><b>1 624</b><span>панелей 645 Вт на дахах 1–9 площадки 11 за проєктом (1,0 МВт)</span></div>
+<div><b>≈5 798 МВт·год</b><span>генерація за рік разом</span></div>
+<div><b>≈13 %</b><span>споживання при 5 МВт цілодобово (43 800 МВт·год за рік)</span></div>
+<div><b>0</b><span>надлишку понад 5 МВт — накопичувач для сонця не потрібен</span></div>
+</div>
+<ul>
+<li>Найкращі поверхні — ті, що дають не менше 65 % від найкращої (правило 12.12.2026). Майже все — дахи; стіни дають мало.</li>
+<li>Якщо заставити панелями все, що фізично вміщується (14 200 панелей 730 Вт, 10,4 МВт), генерація зросте лише до ≈7 400 МВт·год (17 % споживання): ще 5 500 панелей на слабких стінах дають утричі менше кожна.</li>
+<li>Навіть тоді сонце майже ніколи не перевищує 5 МВт: найбільше — 5,2 МВт кілька годин за рік. Увесь виробіток іде на власне споживання; надлишку ≈2 МВт·год за рік.</li>
+<li>Накопичувач на такому заводі має сенс не для сонця, а для арбітражу (дешева нічна енергія → дорогі години) і резерву — окремий розрахунок за погодинними цінами.</li>
+</ul>
+</section>
+
+<section>
+<h2>Генерація за добу по порах року</h2>
+<p class="m" style="margin:0">Найкращі поверхні: нові панелі 730 Вт + дахи 1–9 з панелями 645 Вт. Споживання — 120 МВт·год за добу.</p>
+<div class="tw"><table>
+<thead><tr><th>Пора року</th><th>Разом за добу, МВт·год</th><th>з них дахи 1–9</th><th>з них нові панелі</th><th>Хмарний день</th><th>Ясний день</th><th>Частка доби</th></tr></thead>
+<tbody><tr><td><b>Літо</b> <span class="m">червень–серпень</span></td><td><b>24,6</b></td><td>4,3</td><td>20,3</td><td>5,2</td><td>39,0</td><td>21 %</td></tr><tr><td><b>Весна</b> <span class="m">березень–травень</span></td><td><b>20,4</b></td><td>3,5</td><td>16,9</td><td>4,4</td><td>36,8</td><td>17 %</td></tr><tr><td><b>Осінь</b> <span class="m">вересень–листопад</span></td><td><b>12,2</b></td><td>2,0</td><td>10,2</td><td>1,3</td><td>30,8</td><td>10 %</td></tr><tr><td><b>Зима</b> <span class="m">грудень–лютий</span></td><td><b>6,1</b></td><td>1,0</td><td>5,1</td><td>0,8</td><td>23,2</td><td>5 %</td></tr></tbody></table></div>
+<p class="m" style="margin:0">Хмарний і ясний день — найменша й найбільша доба пори для нових панелей. Влітку панелі за добу дають стільки, скільки завод споживає за ≈5 годин, узимку — за ≈1 годину.</p>
+<img src="img/vysnovky730_doba.png" alt="Генерація за годинами доби по порах року проти споживання 5 МВт: ліворуч — усе, що вміщується, праворуч — найкращі поверхні">
+</section>
+
+<section>
+<h2>По місяцях</h2>
+<div class="tw"><table>
+<thead><tr><th>Місяць</th><th>Споживання, МВт·год</th><th>Сонце — найкращі поверхні</th><th>Частка</th><th>Сонце — усе, що вміщується</th><th>Частка</th></tr></thead>
+<tbody><tr><td>Січ</td><td>3 720</td><td>171</td><td>5 %</td><td>220</td><td>6 %</td></tr><tr><td>Лют</td><td>3 360</td><td>271</td><td>8 %</td><td>348</td><td>10 %</td></tr><tr><td>Бер</td><td>3 720</td><td>543</td><td>15 %</td><td>695</td><td>19 %</td></tr><tr><td>Кві</td><td>3 600</td><td>659</td><td>18 %</td><td>843</td><td>23 %</td></tr><tr><td>Тра</td><td>3 720</td><td>664</td><td>18 %</td><td>853</td><td>23 %</td></tr><tr><td>Чер</td><td>3 600</td><td>723</td><td>20 %</td><td>925</td><td>26 %</td></tr><tr><td>Лип</td><td>3 720</td><td>834</td><td>22 %</td><td>1 063</td><td>29 %</td></tr><tr><td>Сер</td><td>3 720</td><td>700</td><td>19 %</td><td>889</td><td>24 %</td></tr><tr><td>Вер</td><td>3 600</td><td>571</td><td>16 %</td><td>726</td><td>20 %</td></tr><tr><td>Жов</td><td>3 720</td><td>364</td><td>10 %</td><td>467</td><td>13 %</td></tr><tr><td>Лис</td><td>3 600</td><td>172</td><td>5 %</td><td>221</td><td>6 %</td></tr><tr><td>Гру</td><td>3 720</td><td>108</td><td>3 %</td><td>138</td><td>4 %</td></tr></tbody></table></div>
+<p class="m" style="margin:0">Тут дахи 1–9 пораховано з панелями 730 Вт на місці 645 Вт (≈975 МВт·год за рік замість ≈1 024).</p>
+</section>
+
+<section>
+<h2>Нові поверхні по будівлях — у порядку генерації</h2>
+<div class="tw"><table>
+<thead><tr><th>Площадка</th><th>Будівля</th><th>Стан</th><th>Панелей 730 Вт</th><th>кВт</th><th>МВт·год за рік</th><th>на дахах</th><th>на стінах</th></tr></thead>
+<tbody><tr><td>14</td><td>№1 · Виробнича будівля №1 (проект)</td><td>будується / за проєктом</td><td>1 124</td><td>821</td><td>789</td><td>1 014</td><td>110</td></tr><tr><td>14</td><td>№2 · Складська будівля №2 (проект)</td><td>будується / за проєктом</td><td>636</td><td>464</td><td>446</td><td>587</td><td>49</td></tr><tr><td>20</td><td>№14 · Цех №5</td><td>існує</td><td>647</td><td>472</td><td>402</td><td>647</td><td>0</td></tr><tr><td>20</td><td>Цех металургійної переробки і мідної катанки (Петробуд 02/08-15)</td><td>існує</td><td>432</td><td>315</td><td>298</td><td>363</td><td>69</td></tr><tr><td>20</td><td>№10 · Кабельний цех</td><td>існує</td><td>428</td><td>312</td><td>288</td><td>390</td><td>38</td></tr><tr><td>14</td><td>№5 · Цех нестандартних виробів</td><td>існує</td><td>328</td><td>239</td><td>234</td><td>313</td><td>15</td></tr><tr><td>20</td><td>№11 · Склад</td><td>існує</td><td>336</td><td>245</td><td>222</td><td>334</td><td>2</td></tr><tr><td>14</td><td>№4 · Цех електролізний</td><td>існує</td><td>303</td><td>221</td><td>208</td><td>280</td><td>23</td></tr><tr><td>20</td><td>Металевий зал біля цеху 02/08-15</td><td>існує</td><td>271</td><td>198</td><td>195</td><td>271</td><td>0</td></tr><tr><td>11</td><td>Прибудова до цеху 21 з південного заходу — будується</td><td>будується / за проєктом</td><td>209</td><td>153</td><td>138</td><td>149</td><td>60</td></tr><tr><td>20</td><td>Металева смуга східніше корпусу 14 (без номера)</td><td>існує</td><td>179</td><td>131</td><td>126</td><td>166</td><td>13</td></tr><tr><td>20</td><td>Східний блок біля цеху 02/08-15</td><td>існує</td><td>170</td><td>124</td><td>119</td><td>170</td><td>0</td></tr><tr><td>14</td><td>№6 · Цех деревообробки</td><td>існує</td><td>166</td><td>121</td><td>118</td><td>158</td><td>8</td></tr><tr><td>11</td><td>Прибудова до цеху 21 з півночі — будується</td><td>будується / за проєктом</td><td>174</td><td>127</td><td>115</td><td>174</td><td>0</td></tr><tr><td>20</td><td>№14 · Добудова №7 до цеху</td><td>існує</td><td>187</td><td>137</td><td>106</td><td>187</td><td>0</td></tr><tr><td>20</td><td>Цех за проєктом №12 (42 × 18 м)</td><td>існує</td><td>160</td><td>117</td><td>102</td><td>99</td><td>61</td></tr><tr><td>20</td><td>№9 · Алюмінієвий корпус</td><td>існує</td><td>130</td><td>95</td><td>94</td><td>127</td><td>3</td></tr><tr><td>20</td><td>№13 · АПК №3</td><td>існує</td><td>125</td><td>91</td><td>76</td><td>89</td><td>36</td></tr><tr><td>20</td><td>№9 · Алюмінієвий корпус · нижча північна частина</td><td>існує</td><td>108</td><td>79</td><td>60</td><td>108</td><td>0</td></tr><tr><td>14</td><td>№3/1 · Прибудова 3/1</td><td>існує</td><td>83</td><td>61</td><td>51</td><td>70</td><td>13</td></tr><tr><td>20</td><td>№15 · Майстерня-ангар</td><td>існує</td><td>87</td><td>64</td><td>51</td><td>87</td><td>0</td></tr><tr><td>20</td><td>№12 · Старий АБК-1</td><td>існує</td><td>79</td><td>58</td><td>46</td><td>59</td><td>20</td></tr><tr><td>14</td><td>№3/2 · Прибудова 3/2</td><td>існує</td><td>75</td><td>55</td><td>45</td><td>75</td><td>0</td></tr><tr><td>20</td><td>№7 · АБК</td><td>існує</td><td>73</td><td>53</td><td>45</td><td>73</td><td>0</td></tr><tr><td>20</td><td>№15 · Корпус 15 · східний блок</td><td>існує</td><td>59</td><td>43</td><td>42</td><td>59</td><td>0</td></tr><tr><td>14</td><td>№3 · АБК</td><td>існує</td><td>73</td><td>53</td><td>42</td><td>31</td><td>42</td></tr><tr><td>20</td><td>№14 · Побутовий корпус №8</td><td>існує</td><td>79</td><td>58</td><td>41</td><td>79</td><td>0</td></tr><tr><td>20</td><td>№15 · Корпус 15 · південно-східний блок</td><td>існує</td><td>62</td><td>45</td><td>39</td><td>43</td><td>19</td></tr><tr><td>14</td><td>№5/1 · Прибудова 5/1</td><td>існує</td><td>57</td><td>42</td><td>39</td><td>57</td><td>0</td></tr><tr><td>14</td><td>№6 · Корпус 6 · п’ятиповерховий блок</td><td>існує</td><td>65</td><td>47</td><td>34</td><td>8</td><td>57</td></tr><tr><td>11</td><td>№21 · Цех шихта</td><td>існує</td><td>46</td><td>34</td><td>23</td><td>0</td><td>46</td></tr><tr><td>20</td><td>№15 · Корпус 15 · блок біля ангара</td><td>існує</td><td>32</td><td>23</td><td>22</td><td>32</td><td>0</td></tr><tr><td>11</td><td>№22 · Склад «Алекс» · західна частина</td><td>існує</td><td>40</td><td>29</td><td>20</td><td>0</td><td>40</td></tr><tr><td>14</td><td>№6/1 · Гуртожиток (6/1)</td><td>існує</td><td>24</td><td>18</td><td>17</td><td>24</td><td>0</td></tr><tr><td>20</td><td>№8 · Адміністративний корпус</td><td>існує</td><td>28</td><td>20</td><td>17</td><td>12</td><td>16</td></tr><tr><td>11</td><td>№20 · Прибудова до цеху «ЕЛДАН»</td><td>існує</td><td>34</td><td>25</td><td>17</td><td>0</td><td>34</td></tr><tr><td>11</td><td>№22 · Будівля «РП-49» у східному торці складу 22</td><td>існує</td><td>22</td><td>16</td><td>15</td><td>17</td><td>5</td></tr><tr><td>11</td><td>№17 · АБК</td><td>існує</td><td>25</td><td>18</td><td>12</td><td>0</td><td>25</td></tr><tr><td>20</td><td>Прибудова до цеху 14 із заходу (проект)</td><td>будується / за проєктом</td><td>22</td><td>16</td><td>12</td><td>22</td><td>0</td></tr><tr><td>20</td><td>№12 · Одноповерхова прибудова</td><td>існує</td><td>13</td><td>9</td><td>8</td><td>13</td><td>0</td></tr><tr><td>20</td><td>Паливна №4 (Петробуд 02/08-4)</td><td>існує</td><td>15</td><td>11</td><td>8</td><td>3</td><td>12</td></tr><tr><td>20</td><td>Прибудова західніше металевого залу</td><td>існує</td><td>14</td><td>10</td><td>8</td><td>14</td><td>0</td></tr><tr><td>11</td><td>№22 · Склад «Алекс» · середня частина</td><td>існує</td><td>10</td><td>7</td><td>5</td><td>0</td><td>10</td></tr><tr><td>11</td><td>№18 · Цех «ЕЛДАН» · одноповерхова прибудова зі сходу</td><td>існує</td><td>5</td><td>4</td><td>3</td><td>5</td><td>0</td></tr><tr><td>11</td><td>№16 · Кабельний цех №2 · портал воріт зі сходу</td><td>існує</td><td>3</td><td>2</td><td>2</td><td>3</td><td>0</td></tr><tr><td>20</td><td>№9 · Корпус 9 · трансформаторні камери (західна смуга)</td><td>існує</td><td>3</td><td>2</td><td>2</td><td>3</td><td>0</td></tr><tr><td>20</td><td>Північна смуга біля АБК (ТП, прибудови)</td><td>існує</td><td>2</td><td>1</td><td>1</td><td>2</td><td>0</td></tr><tr><td>20</td><td>№9 · Корпус 8–11 · західна прибудова (двоповерхова)</td><td>існує</td><td>2</td><td>1</td><td>1</td><td>2</td><td>0</td></tr><tr><td>11</td><td>№17 · АБК · вхідна прибудова</td><td>існує</td><td>2</td><td>1</td><td>1</td><td>2</td><td>0</td></tr></tbody>
+<tfoot><tr><td></td><td>Разом</td><td></td><td>7 247</td><td>5 290</td><td>4 804</td><td></td><td></td></tr></tfoot></table></div>
+</section>
+
+<section>
+<h2>Дахи 1–9 площадки 11 — уже в проєкті (645 Вт)</h2>
+<div class="tw"><table>
+<thead><tr><th>Площадка</th><th>Будівля</th><th>Дахи СЕС</th><th>Панелей 645 Вт</th><th>кВт</th><th>МВт·год за рік</th></tr></thead>
+<tbody><tr><td>11</td><td>№21 · Цех шихта</td><td>2</td><td>624</td><td>402</td><td>401</td></tr><tr><td>11</td><td>№16 · Кабельний цех №2</td><td>1</td><td>282</td><td>182</td><td>180</td></tr><tr><td>11</td><td>№18 · Цех «ЕЛДАН»</td><td>6</td><td>327</td><td>211</td><td>180</td></tr><tr><td>11</td><td>№20 · Прибудова до цеху «ЕЛДАН»</td><td>5</td><td>120</td><td>77</td><td>71</td></tr><tr><td>11</td><td>№22 · Склад «Алекс» · західна частина</td><td>3</td><td>82</td><td>53</td><td>52</td></tr><tr><td>11</td><td>№22 · Склад «Алекс» · середня частина</td><td>4</td><td>70</td><td>45</td><td>45</td></tr><tr><td>11</td><td>№19 · Прибудова до цеху «ЕЛДАН»</td><td>8</td><td>72</td><td>46</td><td>38</td></tr><tr><td>11</td><td>№17 · АБК</td><td>7</td><td>23</td><td>15</td><td>15</td></tr><tr><td>11</td><td>№21 · Цех шихта · двоповерхова прибудова зі сходу</td><td>9</td><td>24</td><td>15</td><td>12</td></tr></tbody>
+<tfoot><tr><td></td><td>Разом</td><td></td><td>1 624</td><td>1 047,5</td><td>994</td></tr></tfoot></table></div>
+<p class="m" style="margin:0">Генерація тут — за шаром тіней цієї моделі; у проєкті СЕС дахів 1–9 — ≈1 024 МВт·год за рік. Дахи 10 і 11 (прибудови до цеху 21, будуються) пораховано серед нових поверхонь, з панелями 730 Вт.</p>
+</section>
+
+<section>
+<h2>Як рахували і що неточно</h2>
+<ul>
+<li>Панель 730 Вт — 2384 × 1303 мм. Скати і стіни — панелі паралельно поверхні, 10 % площі на проходи; пласкі дахи — каркас 20° на південь, щільність як на дахах 1 і 2.</li>
+<li>Придатна площа: без 1 м від краю даху, ліхтарів і труб; стіни — лише вище 4 м, без відомих вікон і воріт. Де вікна невідомі, площа стіни завищена.</li>
+<li>Висоти площадки 14 і частини площадки 20 умовні; корпуси №1 і №2 — 12 м умовно, креслень немає. Вони дають 2 165 панелей із 8 654 (варіант на 730 Вт).</li>
+<li>На пологих скатах (до 10°) панелі покладено щільно; у проєкті дахів 6 і 8 розкладка вдвічі рідша — якщо так само, мінус ≈400 панелей.</li>
+<li>Споживання взято рівним 5 МВт цілодобово. Якщо у вихідні чи в обід воно падає, надлишок з’явиться — перевірити за погодинними даними обліку.</li>
+<li>Погодинний профіль: форма доби — з орієнтації кожної поверхні, місячна сума — з розрахунку тіней шару «Поверхні». Інвертори без обмеження потужності; сніг не враховано.</li>
+<li>Вартість на цій сторінці не наводиться.</li>
+</ul>
+</section>
+</main>
+</body>
+</html>
