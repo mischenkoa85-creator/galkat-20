@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
 """Додатковий баласт — лише там, де він потрібен: зони покрівлі (EN 1991-1-4, плоский дах: e = min(b, 2h)), бортики по краю поля,
 зв'язки до каркасів ліхтарів; усереднення в зв'язаних блоках (шпильки на кожному стику). c_net за зонами — прийнято для оцінки."""
-import json, math, collections
+import json, math, collections, os
+# Ціни — лише у внутрішньому файлі tsiny_vnutrishni.json поруч (у відкритому сховищі його немає, слово власника 21.12.2026); без нього вартість не рахується.
+TS = json.load(open('tsiny_vnutrishni.json', encoding='utf-8')) if os.path.exists('tsiny_vnutrishni.json') else None
 D = json.load(open('data.json')); W = json.load(open('wind.json'))
 QP, g, A = W['qp'], W['g'], W['A']
 GW, GG = 1.5, 0.9; BLK_KN = 13 * 9.81 / 1000
@@ -29,12 +31,12 @@ for nm, C in SETS.items():
     H_def = max(0, math.ceil(defH - surI))                  # нестача зони H після надлишку зони I (у блоках на все зв'язане поле)
     add_H = 0 if ONLY_FG else H_def                         # 07.11 (власник): додаткові блоки — лише F і G; нестачу H показуємо, не додаємо
     tot = add_F + add_G + add_H
-    res[nm] = dict(per={z: round(v, 2) for z, v in per.items()}, F=add_F, G=add_G, H=add_H, H_def=H_def, tot=tot, t=tot * 13 / 1000, cost=tot * (3.34 + 0.0396 * 15.59))
-# бортики: периметр поля біля парапетів (смуги F/G), сталевий скіс 0,15 м на кінцях лаг (оцінка 6 $/м з кріпленням)
+    res[nm] = dict(per={z: round(v, 2) for z, v in per.items()}, F=add_F, G=add_G, H=add_H, H_def=H_def, tot=tot, t=tot * 13 / 1000, cost=tot * (TS['blk'] + 0.0396 * TS['rate']) if TS else None)
+# бортики: периметр поля біля парапетів (смуги F/G), сталевий скіс 0,15 м на кінцях лаг (оцінка $/м з кріпленням — у внутрішньому файлі)
 per_len = 2 * (X1 - X0 - 2 * 1.83) + 2 * (Y1 - Y0 - 2.53 - 2.46)
-skirt_cost = per_len * 6.0
+skirt_cost = per_len * TS['skirt'] if TS else None
 OUT = dict(e=e, s10=s10, s4=s4, Z=dict(Z), res=res, per_len=per_len, skirt_cost=skirt_cost)
 json.dump(OUT, open('wind2.json', 'w'), ensure_ascii=False)
 print(f'e = {e:.1f} м, смуга e/10 = {s10:.1f} м, кут e/4 = {s4:.1f} м; модулів за зонами: {dict(Z)}')
 for nm, r in res.items(): print(nm, r)
-print(f'бортики: {per_len:.0f} м, ≈{skirt_cost:,.0f} $')
+print(f'бортики: {per_len:.0f} м' + (f', ≈{skirt_cost:,.0f} $' if TS else ''))

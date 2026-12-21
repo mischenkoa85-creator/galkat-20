@@ -2,7 +2,9 @@
 """Попередня перевірка поля даху (варіант Б на В1, модулі паралельно покрівлі, 0,12 м) на відрив вітром і сповзання.
 Вітер — як у calc/mount.py двійника: Київ W0 = 0,370 кПа (ДБН В.1.2-2:2006, дод. Е), піковий тиск за EN 1991-1-4, місцевість III.
 Коефіцієнти відриву для такої системи невідомі (потрібні дані виробника / труби) — тому таблиця чутливості по c_net."""
-import math, json, collections
+import math, json, collections, os
+# Ціни — лише у внутрішньому файлі tsiny_vnutrishni.json поруч (у відкритому сховищі його немає, слово власника 21.12.2026); без нього вартість не рахується.
+TS = json.load(open('tsiny_vnutrishni.json', encoding='utf-8')) if os.path.exists('tsiny_vnutrishni.json') else None
 D = json.load(open('data.json'))
 W0, S0 = 0.370, 1.55
 vb = math.sqrt(2 * W0 * 1000 / 1.25)
@@ -38,12 +40,12 @@ for c in (0.2, 0.3, 0.4, 0.5):
     extra_t = dg * Afield / 9.81; blocks = extra_t * 1000 / 13
     defl = max(0, GW * QP * c - R_d) * Afield                  # кН нестачі на все поле (для кріплення)
     anchors = defl / 3.0                                       # 3 кН розрахункова на точку (оцінка)
-    rows.append(dict(c=c, need=need, dg=dg, extra_t=extra_t, blocks=blocks, bl_cost=blocks * 3.34 + blocks * 0.0396 * 15.59, anchors=anchors, an_cost=anchors * (44.99 + 0.75 * 15.59)))
+    rows.append(dict(c=c, need=need, dg=dg, extra_t=extra_t, blocks=blocks, bl_cost=blocks * TS['blk'] + blocks * 0.0396 * TS['rate'] if TS else None, anchors=anchors, an_cost=anchors * (TS['anc'] + 0.75 * TS['rate']) if TS else None))
 # сповзання: смуга між ліхтарем і ендовою, ухил ≈10°, сніг μ = 0,8 (оцінка)
 alpha = math.radians(10); seg_w = 6.5; lan_len = sum(f['y1'] - f['y0'] for f in D['frames']); seg_A = seg_w * lan_len * 2
 F_slide = (g + 0.8 * S0) * seg_A * math.sin(alpha)            # кН на всі 8 боків ліхтарів, без тертя
 per_m = F_slide / (lan_len * 2); per_tie = per_m * 2.06
-ties = 194; tie_cost = ties * (12.0 + 0.5 * 15.59); anc_cost = 194 * (44.99 + 0.75 * 15.59)
+ties = 194; tie_cost = ties * (TS['tie'] + 0.5 * TS['rate']) if TS else None; anc_cost = 194 * (TS['anc'] + 0.75 * TS['rate']) if TS else None
 # тиск блока на утеплювач під снігом
 p_blk = ((0.8 * S0 + g) * A / ((4803.6 + EDGE_BLK) / 1749)) / 0.09
 OUT = dict(qp=QP, qp4=QP4, vb=vb, g=g, R_d=R_d, cnet_ok=cnet_ok, mod=mod, metal=metal, blk=blk, A=A, edge=edge, n=len(P), Afield=Afield, rows=rows,
@@ -53,5 +55,5 @@ print(f"vb {vb:.1f} м/с, qp({Z} м, III) = {QP:.3f} кПа (IV: {QP4:.3f}); в
 print(f"опір відриву (γ 0,9) {R_d:.3f} кПа → допустимий c_net ≤ {cnet_ok:.3f}")
 print(f"крайових модулів {edge} з {len(P)}; поле {Afield:.0f} м²")
 for r in rows: print(r)
-print(f"сповзання: {F_slide:.0f} кН на {lan_len*2:.0f} м боків ліхтарів → {per_m:.2f} кН/м, {per_tie:.2f} кН на точку через 2,06 м; зв'язки {tie_cost:,.0f} $ проти анкерів {anc_cost:,.0f} $")
+print(f"сповзання: {F_slide:.0f} кН на {lan_len*2:.0f} м боків ліхтарів → {per_m:.2f} кН/м, {per_tie:.2f} кН на точку через 2,06 м" + (f"; зв'язки {tie_cost:,.0f} $ проти анкерів {anc_cost:,.0f} $" if TS else ''))
 print(f"тиск блока на утеплювач під снігом ≈{p_blk:.1f} кПа")

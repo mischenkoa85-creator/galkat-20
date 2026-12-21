@@ -155,8 +155,8 @@ function buildLantern(L){
   const cover=kind=>{
     const c=new THREE.Group(), pn=kind==='pn', T=pn?0.02:0.10, dT=0.10+T, K=MT[kind]; kGroups(c);
     const top=new THREE.MeshStandardMaterial({map:ribTex(pn?0.139:0.333,pn?'#8f979c':'#e4e6df',pn?'#6f777c':'#c9ccc4'),roughness:0.55,metalness:pn?0.35:0.12}); MT.tops[kind].push(top);
-    const ci=pn?[`Профнастил ПК-20 0,5 мм · ${id}`,`Листи 2,0 м від гребеня до звису 0,10 за бортик. На 4 ліхтарі: ${COV.q.PNS} листів, ${nf(COV.q.PNA,0)} м²; саморізи 4,8×35 з EPDM у прогони. Без утеплення: якщо цех опалюється — конденсат. 310 грн/м² з ПДВ (ukrbyd.com, 28.10).`]
-      :[`Сендвіч-панель покрівельна, мінвата 100 мм · ${id}`,`Панелі 2,0 м від гребеня до звису 0,10 за бортик. На 4 ліхтарі: ${COV.q.SWN} шт., ${nf(COV.q.SWA,0)} м², ≈${nf(COV.q.MSWT,1)} т; кріплення 5,5 мм у прогони. 1 850 грн/м² з ПДВ (prom.ua 1 570–2 160, 28.10).`];
+    const ci=pn?[`Профнастил ПК-20 0,5 мм · ${id}`,`Листи 2,0 м від гребеня до звису 0,10 за бортик. На 4 ліхтарі: ${COV.q.PNS} листів, ${nf(COV.q.PNA,0)} м²; саморізи 4,8×35 з EPDM у прогони. Без утеплення: якщо цех опалюється — конденсат.`]
+      :[`Сендвіч-панель покрівельна, мінвата 100 мм · ${id}`,`Панелі 2,0 м від гребеня до звису 0,10 за бортик. На 4 ліхтарі: ${COV.q.SWN} шт., ${nf(COV.q.SWA,0)} м², ≈${nf(COV.q.MSWT,1)} т; кріплення 5,5 мм у прогони.`];
     [-1,1].forEach(sg=>{
       const m=new THREE.Mesh(new THREE.BoxGeometry(LEN,T,SL),[K.edge,K.edge,top,K.bot,K.edge,K.edge]); m.quaternion.copy(qS(sg)); m.position.copy(pt(sg,SL/2,0.10+T/2,YM)); m.castShadow=true; m.receiveShadow=true; c.add(m); inf(m,...ci);
       const rd=new THREE.Mesh(new THREE.BoxGeometry(LEN+0.02,0.004,0.24),K.fl); rd.quaternion.copy(qS(sg)); rd.position.copy(pt(sg,0.10,dT+0.004,YM)); rd.castShadow=true; c.add(rd); inf(rd,pn?'Коньок':'Коньок: зовнішній, внутрішній, мінвата',`${nf(COV.q.RIDG,0)} м на 4 ліхтарі, з ущільнювачем.`);

@@ -14,7 +14,7 @@
 | `abk_cad.json`, `cad_extract.py` | П-кронштейни з CAD-моделей «Елементів SES» (домік, трикутник 15°), мм від центру деталі |
 | `old/` | p2_geo / p3_el / p4_ui до розділення, у збірку не входять |
 
-Дані: `abk_k1.json` (layout.py), `abk_dbn.json` (calc/v3/abk_dbn.py), `abk_mount.json` (mount.py — кріплення за «Елементами SES»: пози модулів і кожна деталь), `abk_bom.json` (calc/abk_kosh/bom.py), `abk_est.json` (calc/abk_kosh/pdf.py; рядки кошторису в `rows`).
+Дані: `abk_k1.json` (layout.py), `abk_dbn.json` (calc/v3/abk_dbn.py), `abk_mount.json` (mount.py — кріплення за «Елементами SES»: пози модулів і кожна деталь), `abk_bom.json` (calc/abk_kosh/bom.py), `abk_est.json` (у відкритій версії — лише підсумок під ключ і ефект; рядки кошторису у внутрішній копії (з відкритого сховища прибрано 21.12.2026)).
 
 Порядок перерахунку: `mount.py` → `calc/abk_kosh/bom.py` → `build.py` → перерахунок формул (LibreOffice) → `pdf.py` → `dbn/build.py`.
 
