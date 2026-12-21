@@ -7,7 +7,8 @@ from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 
-FD = '/usr/share/fonts/truetype/dejavu/'
+import os
+FD = os.environ.get('GK_FONTS', '/usr/share/fonts/truetype/dejavu/')
 pdfmetrics.registerFont(TTFont('R', FD + 'DejaVuSansCondensed.ttf'))
 pdfmetrics.registerFont(TTFont('B', FD + 'DejaVuSansCondensed-Bold.ttf'))
 pdfmetrics.registerFont(TTFont('I', FD + 'DejaVuSansCondensed-Oblique.ttf'))
@@ -54,7 +55,7 @@ BEAM_ST_Z = [BEAM + 50 + 200 * i for i in range(9)] + [BF - BEAM - 50]   # stirr
 COL_ST_Y = [-1450 + 200 * i for i in range(8)] + [50, 150, 250]   # column stirrups (levels, mm)
 N_ST = 2 * len(BEAM_ST_X) + 2 * len(BEAM_ST_Z) + 8 * len(COL_ST_Y)
 # channel, cover slabs, lintels
-CH_L, CH_W, CH_T, CH_D, CH_COV = 4900, 600, 100, 800, 80
+CH_L, CH_W, CH_T, CH_D, CH_COV = 4900, 600, 100, 1050, 80
 SLAB_N, SLAB_L = 10, 478
 U_Z = [50 + 200 * i for i in range(25)]
 # position: (diameter, class, length mm, shape, count per unit, note)
@@ -102,9 +103,13 @@ V_LINT = 2 * 900 * BEAM * 120 / 1e9
 # BESS: the channel enters the north wall; PCS: the south wall. Channel axis x = LF / 2.
 # Corrugated PE pipes are bent in place: radius ≥ 8 pipe diameters (d110 — 880 mm); the d160 bend is a welded segment bend R 1000.
 P_END, SAND_TOP, SCREED = 210, -100, 100      # pipe ends 90 mm under the container floor; sand up to −0,100; screed 100 mm C8/10
-CH_FLOOR = 20 - CH_COV - CH_D                 # channel floor, −0,860 for the 800 mm channel
-P_ROWS = (-800, -670)                         # two rows of pipes at the channel end (centres)
-P_LANES = (-195, -65, 65, 195)                # four lanes across the channel, from its axis
+# 21.12.2026 (перевірка пакета «BESS_Фундаменти_і_кабельні_вводи»): пряма ≥ S_MIN на кожному кінці й між вигинами
+# (муфта, ущільнювач, гільза), зазор між трубами ≥ GAP_MIN, радіус вигину ≥ 8 d. Для цього канал 1050 замість 800,
+# крок рядів і смуг 150 замість 130, третій ряд для d63, труби d40 з кроком 80. Перевірка — pipe_checks().
+S_MIN, GAP_MIN = 200, 40
+CH_FLOOR = 20 - CH_COV - CH_D                 # channel floor, −1,110 for the 1050 mm channel
+P_ROWS = (-1050, -900, -770)                  # rows of pipes at the channel end (centres): d110, d110/d90, d63
+P_LANES = (-225, -75, 75, 225)                # four lanes across the channel, from its axis
 P_R = 880                                     # inner bend radius of the package: 8 × d110
 P_XC = LF // 2
 
@@ -118,6 +123,7 @@ def _fillet(pts, radii, seg=10):
         la, lb = math.sqrt(sum(v * v for v in a)), math.sqrt(sum(v * v for v in b))
         a = [v / la for v in a]; b = [v / lb for v in b]
         r = radii[i - 1]
+        assert r <= la + 1e-6 and r <= lb + 1e-6, ('bend does not fit', pts, radii)
         s = [pts[i][k] - a[k] * r for k in range(3)]
         cen = [s[k] + b[k] * r for k in range(3)]
         for j in range(seg + 1):
@@ -140,46 +146,48 @@ def pipe_layout():
         arcs = sum(math.pi / 2 * r for r in radii)
         P.append({'id': pid, 'f': f, 'd': d, 'kind': kind, 'what': what, 'route': route, 'wp': wp, 'radii': radii,
                   'pts': pl, 'L': _plen(pl), 'arc': arcs})
+    RV = lambda h: P_END - S_MIN - h              # vertical bend: straight S_MIN left under the container
     DC = 'DC: «+» і «−» 1 × 300 мм² Cu'
     # --- BESS: south from the channel, west to the end compartment, up; concentric bends in plan and in elevation
     xcb, xs_b = P_XC + P_LANES[0] - P_R, 1510
     slots = [((0, 0), 'Т1', 110, 'dc', DC), ((0, 1), 'Т2', 110, 'dc', DC), ((0, 2), 'Т3', 110, 'dc', DC), ((0, 3), 'Т4', 110, 'dc', DC),
              ((1, 0), 'Т5', 110, 'res', 'резерв DC, протяжка'), ((1, 1), 'Т6', 110, 'res', 'резерв DC, протяжка'),
              ((1, 2), 'Т7', 90, 'aux', 'власні потреби 5 × 25…35 мм²'),
-             ((1, 3, -36), 'Т8', 63, 'ctl', 'контроль і зв’язок BMS ↔ PCS / EMS'), ((1, 3, 36), 'Т9', 63, 'res', 'резерв, протяжка')]
+             ((1, 3), 'Т8', 63, 'ctl', 'контроль і зв’язок BMS ↔ PCS / EMS'), ((2, 3), 'Т9', 63, 'res', 'резерв, протяжка')]
     for sl, pid, d, kind, what in slots:
         row, lane = sl[0], sl[1]
         h, x = P_ROWS[row], P_XC + P_LANES[lane] + (sl[2] if len(sl) > 2 else 0)
-        rp, rv = x - xcb, P_END - h
+        rp, rv = x - xcb, RV(h)
         z = BEAM + rp
         add(pid, 'B', d, kind, what, 'канал → торцевий відсік BESS', [(x, h, -50), (x, h, z), (xs_b - rv, h, z), (xs_b - rv, P_END, z)], [rp, rv])
     # --- PCS: north from the channel; DC east to the PCS cabinet, small pipes west to the LV / HV compartment
     wi = BF - BEAM
-    xce, xs_p = P_XC + P_LANES[3] + P_R, 4300
+    xce, xs_p = P_XC + P_LANES[3] + P_R, 4400
     for sl, pid, kind, what in (((0, 0), 'Т21', 'dc', DC), ((0, 1), 'Т22', 'dc', DC), ((0, 2), 'Т23', 'dc', DC), ((0, 3), 'Т24', 'dc', DC),
                                 ((1, 2), 'Т25', 'res', 'резерв DC, протяжка'), ((1, 3), 'Т26', 'res', 'резерв DC, протяжка')):
         h, x = P_ROWS[sl[0]], P_XC + P_LANES[sl[1]]
-        rp, rv = xce - x, P_END - h
+        rp, rv = xce - x, RV(h)
         z = wi - rp
         add(pid, 'P', 110, kind, what, 'канал → шафа PCS', [(x, h, BF + 50), (x, h, z), (xs_p + rv, h, z), (xs_p + rv, P_END, z)], [rp, rv])
-    xcw, xs_w = P_XC + P_LANES[0] - P_R, 1780
+    xcw, xs_w = P_XC + P_LANES[0] - P_R, 1770
     for pid, kind, d, dx, what in (('Т27', 'aux', 90, P_LANES[0], 'власні потреби BESS 5 × 25…35 мм²'),
-                                   ('Т28', 'ctl', 63, P_LANES[1] - 36, 'контроль і зв’язок BMS ↔ PCS / EMS'),
-                                   ('Т29', 'res', 63, P_LANES[1] + 36, 'резерв, протяжка')):
-        h, x = P_ROWS[1], P_XC + dx
-        rp, rv = x - xcw, P_END - h
+                                   ('Т28', 'ctl', 63, P_LANES[1], 'контроль і зв’язок BMS ↔ PCS / EMS'),
+                                   ('Т29', 'res', 63, P_LANES[1], 'резерв, протяжка')):
+        h, x = P_ROWS[2 if pid == 'Т29' else 1], P_XC + dx
+        rp, rv = x - xcw, RV(h)
         z = wi - rp
         add(pid, 'P', d, kind, what, 'канал → відсік LV / HV', [(x, h, BF + 50), (x, h, z), (xs_w - rv, h, z), (xs_w - rv, P_END, z)], [rp, rv])
     # 6 kV line to RP «Алюміній»: down from the LV / HV compartment, welded bend R 1000, north through the wall at 0,8 m, 1 m beyond it
     for pid, kind, x, what in (('Т30', 'kl', 679, '3 × АПвЗгаПу-6 1 × 240/50, трикутником'), ('Т31', 'res', 440, 'резерв КЛ-6 кВ, протяжка')):
-        h, rv = -800, P_END + 800
-        add(pid, 'P', 160, kind, what, 'відсік LV / HV → північна стіна → траса до РП', [(x, h + rv, BEAM + rv), (x, h, BEAM + rv), (x, h, -1000)], [rv])
+        rv = 1000                                      # зварний відвід R 1000 (= підпис на кресленні)
+        h = P_END - S_MIN - rv
+        add(pid, 'P', 160, kind, what, 'відсік LV / HV → північна стіна → траса до РП', [(x, P_END, BEAM + rv), (x, h, BEAM + rv), (x, h, -1000)], [rv])
     # communication pipes 3 × PE d40 (fibre, RS-485, reserve): EMS → RP through the north wall, ККС-1 → EMS through the west wall
     for i, (pid, kind, what) in enumerate((('Т32', 'com', 'оптика, EMS → РП'), ('Т33', 'com', 'RS-485, EMS → РП'), ('Т34', 'res', 'резерв зв’язку, протяжка'))):
-        x, h, rv = 1179 + 50 * i, -800, 350
+        x, h, rv = 1179 + 80 * i, -800, 350
         add(pid, 'P', 40, kind, what, 'шафа EMS → північна стіна → траса до РП', [(x, P_END, BEAM + 50 + rv), (x, h, BEAM + 50 + rv), (x, h, -1000)], [rv])
     for i, (pid, kind, what) in enumerate((('Т35', 'com', 'оптика, ККС-1 → EMS'), ('Т36', 'com', 'RS-485, ККС-1 → EMS'), ('Т37', 'res', 'резерв зв’язку, протяжка'))):
-        z, h, rv = 1844 + 50 * i, -800, 350
+        z, h, rv = 1844 + 80 * i, -800, 350
         add(pid, 'P', 40, kind, what, 'західна стіна → шафа EMS', [(-1000, h, z), (BEAM + 50 + rv, h, z), (BEAM + 50 + rv, P_END, z)], [rv])
     for q in P:                                   # the end under the container
         q['end'] = [w for w in q['wp'] if w[1] == P_END][0]
@@ -187,6 +195,34 @@ def pipe_layout():
 
 
 PIPES = pipe_layout()
+
+
+def pipe_checks(pipes=None):
+    """21.12.2026: найкоротша пряма (кінці й між вигинами), радіус ≥ 8 d, найменший зазор між трубами однієї основи."""
+    pipes = pipes or PIPES
+    res = {'pryama': [], 'radius': [], 'zazor': []}
+    for q in pipes:
+        wp, rr = q['wp'], q['radii']
+        seg = [math.sqrt(sum((wp[i + 1][k] - wp[i][k]) ** 2 for k in range(3))) for i in range(len(wp) - 1)]
+        cut = [0.0] * len(seg)
+        for i, r in enumerate(rr):                    # bend i sits between segment i and i+1
+            cut[i] += r; cut[i + 1] += r
+        res['pryama'].append((q['id'], round(min(s - c for s, c in zip(seg, cut)))))
+        res['radius'].append((q['id'], min(rr), 8 * q['d'] if 63 <= q['d'] < 160 else 0))   # d160 — зварний секційний відвід R 1000
+    def dens(q, step=20.0):
+        out = []
+        for a, b in zip(q['pts'], q['pts'][1:]):
+            n = max(1, int(math.sqrt(sum((b[k] - a[k]) ** 2 for k in range(3))) // step))
+            out += [tuple(a[k] + (b[k] - a[k]) * j / n for k in range(3)) for j in range(n)]
+        return out + [tuple(q['pts'][-1])]
+    D = {q['id']: dens(q) for q in pipes}
+    for i, q in enumerate(pipes):
+        for w in pipes[i + 1:]:
+            if w['f'] != q['f']:
+                continue
+            m = min(math.sqrt(sum((p1[k] - p2[k]) ** 2 for k in range(3))) for p1 in D[q['id']][::2] for p2 in D[w['id']][::2])
+            res['zazor'].append((q['id'], w['id'], round(m - (q['d'] + w['d']) / 2.0)))
+    return res
 
 
 def pipe_materials():
@@ -1829,13 +1865,18 @@ def sheet_pipes(c):
     _exits(p, 'B', 30.0, 117.0, kd, (400, 740), (1150, 1710), 'Вузол Б', 'М 1 : 15 · BESS')
     XB_, YB_ = (lambda x: 30.0 + (x - 400) * kd), (lambda z: 117.0 - (z - 1150) * kd)
     p.line(XB_(OFF + 520), YB_(1150), XB_(OFF + 520), YB_(1710), W_HAIR + 0.04, ACC, dash=[1.2, 0.8])
-    p.dim_h(XB_(500), XB_(630), YB_(1710), YB_(1710) - 3.6, '130', size=5.6)
-    for i, t in enumerate(('від західної грані 500 і 630,', 'від північної 1230, крок 130;', 'пунктир — межа торцевого відсіку')):
+    exb = sorted({int(q['end'][0]) for q in PIPES if q['f'] == 'B' and q['kind'] == 'dc'} | {int(q['end'][0]) for q in PIPES if q['id'] == 'Т5'})
+    ezb = sorted({int(q['end'][2]) for q in PIPES if q['f'] == 'B'})
+    p.dim_h(XB_(exb[0]), XB_(exb[1]), YB_(1710), YB_(1710) - 3.6, str(exb[1] - exb[0]), size=5.6)
+    for i, t in enumerate(('від західної грані ' + ', '.join(str(int(x)) for x in sorted({q['end'][0] for q in PIPES if q['f'] == 'B'})) + ',',
+                           'від північної %d, крок %d;' % (ezb[0], ezb[1] - ezb[0]), 'пунктир — межа торцевого відсіку')):
         p.text(XB_(400), YB_(1710) - 7.2 - 2.5 * i, t, 5.2, col=MUTED)
-    _exits(p, 'P', 84.0, 117.0, kd, (5100, 5400), (860, 1370), 'Вузол В', 'М 1 : 15 · PCS', side='r')
-    XV, YV = (lambda x: 84.0 + (x - 5100) * kd), (lambda z: 117.0 - (z - 860) * kd)
-    p.dim_h(XV(5180), XV(5310), YV(1370), YV(1370) - 3.6, '130', size=5.6)
-    for i, t in enumerate(('від західної грані 5180 і 5310,', 'від північної 918, крок 130;', 'під шафою PCS')):
+    _exits(p, 'P', 84.0, 117.0, kd, (5200, 5560), (800, 1370), 'Вузол В', 'М 1 : 15 · PCS', side='r')
+    XV, YV = (lambda x: 84.0 + (x - 5200) * kd), (lambda z: 117.0 - (z - 800) * kd)
+    exp = sorted({int(q['end'][0]) for q in PIPES if q['f'] == 'P' and q['id'] in ('Т21', 'Т25')})
+    ezp = sorted({int(q['end'][2]) for q in PIPES if q['f'] == 'P' and q['id'] in ('Т21', 'Т22', 'Т23', 'Т24')})
+    p.dim_h(XV(exp[0]), XV(exp[1]), YV(1370), YV(1370) - 3.6, str(exp[1] - exp[0]), size=5.6)
+    for i, t in enumerate(('від західної грані %d і %d,' % (exp[0], exp[1]), 'від північної %d, крок %d;' % (ezp[0], ezp[1] - ezp[0]), 'під шафою PCS')):
         p.text(XV(5100), YV(1370) - 7.2 - 2.5 * i, t, 5.2, col=MUTED)
     kg = 1 / 25.0
     xg0, yg0 = 136.0, 117.0
@@ -1944,7 +1985,7 @@ def sheet_pipes(c):
     XE = lambda x: ex0 + x * ke
     YE = lambda y: ey0 + y * ke
     p.view_title(322.0, yb3 - 9.5, '2–2', 'М 1 : 25 · BESS, вид з півдня')
-    xr_, yb0, ct_ = 1850, -950, 260
+    xr_, yb0, ct_ = 1850, P_ROWS[0] - 100, 260
     p.sand(XE(BEAM), YE(yb0), (xr_ - BEAM) * ke, (SAND_TOP - yb0) * ke)
     p.rect(XE(BEAM), YE(SAND_TOP), (xr_ - BEAM) * ke, SCREED * ke, w=W_THIN, fill=(0.82, 0.83, 0.84))
     p.brick(XE(0), YE(yb0), BEAM * ke, (F_TOP - yb0) * ke, outline=W_THIN)
@@ -1964,7 +2005,8 @@ def sheet_pipes(c):
         p.line(XE(xr_) + 0.6, YE(yy), lx - 1.5, YE(yy), W_HAIR + 0.02, MUTED, dash=[0.6, 0.9])
     for yy, t, dy in ((F_TOP, '+0,300', 1.2), (P_END, '+0,210', -0.6), (0, '0,000', -2.4), (SAND_TOP, '−0,100', -4.2)):
         p.text(lx, YE(yy) + dy, t, 5.4)
-    for h_, rr, rr_t, t in ((P_ROWS[1], P_END - P_ROWS[1], 640, 'R 880 · Т5–Т9'), (P_ROWS[0], P_END - P_ROWS[0], 1170, 'R 1010 · Т1–Т4')):
+    for h_, rr, rr_t, t in ((P_ROWS[1], P_END - S_MIN - P_ROWS[1], 640, 'R %d · Т5–Т8' % (P_END - S_MIN - P_ROWS[1])),
+                            (P_ROWS[0], P_END - S_MIN - P_ROWS[0], 1170, 'R %d · Т1–Т4' % (P_END - S_MIN - P_ROWS[0]))):
         a_ = math.radians(52)
         p.text(XE(1510 - rr_t * math.cos(a_)), YE(P_END - rr_t * math.sin(a_)), t, 5.0, anchor='c', col=MUTED, bg=W)
     p.leader(XE(1750), YE(-880), XE(1150), YE(-880) - 0.4, 'пісок, kу ≥ 0,95', size=5.0, bg=W, anchor='r')

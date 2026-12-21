@@ -31,7 +31,7 @@ def load_variant(v, sheets):
         s = rep(s, 'COL_ST_Y = [-1450 + 200 * i for i in range(8)] + [50, 150, 250]', 'COL_ST_Y = [-1050 + 200 * i for i in range(6)] + [50, 150, 250]')
         s = rep(s, "('f', '4', 12, 'A500C', 2240, 'Г 2040 + 200', 32,", "('f', '4', 12, 'A500C', 1890, 'Г 1690 + 200', 32,")
     # кабельний канал між фундаментами: довжина — за фактичним розривом BESS ↔ PCS (22.10.2026: строго навпроти ГПУ, розрив 5462 мм)
-    s = rep(s, "CH_L, CH_W, CH_T, CH_D, CH_COV = 4900, 600, 100, 800, 80", "CH_L, CH_W, CH_T, CH_D, CH_COV = %d, 600, 100, 800, 80" % CH_LEN)
+    s = rep(s, "CH_L, CH_W, CH_T, CH_D, CH_COV = 4900, 600, 100, 1050, 80", "CH_L, CH_W, CH_T, CH_D, CH_COV = %d, 600, 100, 1050, 80" % CH_LEN)
     s = rep(s, "SLAB_N, SLAB_L = 10, 478", "SLAB_N, SLAB_L = %d, %d" % (SLAB_N_, SLAB_L_))
     s = rep(s, "U_Z = [50 + 200 * i for i in range(25)]", "U_Z = [50 + 200 * i for i in range(int((CH_L - 100) // 200) + 1)] + ([CH_L - 50] if (CH_L - 100) % 200 else [])")
     s = rep(s, "('c', '7', 8, 'A500C', 4840, '', 10,", "('c', '7', 8, 'A500C', CH_L - 60, '', 10,")
