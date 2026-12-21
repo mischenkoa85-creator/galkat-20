@@ -19,10 +19,10 @@ pas = Pasport.load(P / 'pasport.csv'); K = klimat_z_pasporta(pas, P)
 WP, L, W = 730, 2.384, 1.303
 FIELD = 1826 * 2.404 * 1.323
 DEG = sum((1 - 0.004) ** y for y in range(20))                     # кВт·год за 20 років на 1 кВт·год першого року
-PRICE = {'laga0': 237, 'tri15': 261}                                 # $/кВтп СЕС до PCS, зведення 23.10 (Китай, без анкерів)
+PRICE = {}   # $/кВтп СЕС до PCS — собівартість, у відкритому сховищі не зберігається (слово власника 21.12)
 opt = S.optimum(K)
 roof = [dict(k='laga0', n='Уздовж покрівлі', d='наш проєкт: лага 0°, модулі по арці', kut='0–16° по арці', mods=1826, kwh_kwp=942, h=1080,
-             price=PRICE['laga0'], src='3D-двійник 04.11 (розкладка В1, з тінню)')]
+             price=PRICE.get('laga0'), src='3D-двійник 04.11 (розкладка В1, з тінню)')]
 rows = S.ploskyi_dakh(K, WP, L, W, 184, nahyly_pd=(10, 15, 20, 25, 30, round(opt['nahyl'])), nahyly_sz=(10, 15))
 for r in rows:
     sz = r['rozkladka'].startswith('Схід')
@@ -33,7 +33,7 @@ for r in rows:
     mods = int(FIELD * r['kwp_m2'] / (WP / 1000))
     roof.append(dict(k=key, n=('«Домик» схід–захід ' if sz else 'Ряди на південь ') + f'{nah}°' + (' — оптимум' if not sz and nah == round(opt['nahyl']) else ''),
                      d=f"крок рядів {r['krok_m']:.2f} м, заповнення {r['zapovnennia']*100:.0f} %", kut=f'{nah}°', mods=mods, kwh_kwp=round(r['kwh_kwp']), h=round(h),
-                     price=PRICE['tri15'] if key == 'pd15' else None, src='як для плаского поля'))
+                     price=PRICE.get('tri15') if key == 'pd15' else None, src='як для плаского поля'))
 for x in roof:
     x['kwp'] = round(x['mods'] * WP / 1000, 1); x['mwh'] = round(x['kwp'] * x['kwh_kwp'] / 1000, 1)
     x['usd'] = round(x['kwp'] * x['price']) if x['price'] else None
